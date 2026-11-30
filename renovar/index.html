@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renovação da Formação em Virtologia | Instituto Virtudes</title>
+<meta name="description" content="Já fez a Formação em Virtologia? Fale com a nossa equipe pelo WhatsApp para renovar a sua formação.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Instituto Virtudes">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://institutovirtudes.com.br/renovar/">
+<meta property="og:title" content="Renovação da Formação em Virtologia">
+<meta property="og:description" content="Já fez a Formação em Virtologia? Fale com a nossa equipe pelo WhatsApp para renovar a sua formação.">
+<meta property="og:image" content="https://institutovirtudes.com.br/img/og-padrao.jpg">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../css/estilo.css">
+<style>
+/* /renovar/ - link curto para alunos antigos falarem com a equipe sobre a renovação.
+   A página abre o WhatsApp sozinha, com a mensagem pronta. O botão fica para quem
+   o navegador não deixar abrir. Para trocar a mensagem ou o número, mude WHATSAPP abaixo. */
+body{background:var(--pastel-azul);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.caixa{max-width:460px;width:100%;background:#fff;border:1px solid var(--borda);border-radius:var(--raio-card);padding:36px 28px;text-align:center}
+.caixa img{width:190px;height:auto;margin:0 auto 22px;display:block}
+.caixa h1{font-size:26px;line-height:1.2;margin-bottom:10px}
+.caixa p{font-size:16.5px;margin:0 auto 22px;max-width:28em}
+.caixa .btn{display:block;margin:0;font-size:18px;font-weight:600;padding:16px 22px;text-align:center}
+.caixa small{display:block;margin-top:16px;color:var(--apoio);font-size:13.5px}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '386437925348155');
+fbq('track', 'PageView');
+</script>
+<!-- Fim Meta Pixel -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3XCMQHKG5N');
+</script>
+</head>
+<body>
+<main class="caixa">
+  <img src="../img/logo-instituto-virtudes.png" alt="Instituto Virtudes" width="439" height="120">
+  <h1>Renovação da Formação em Virtologia</h1>
+  <p>Estamos abrindo o nosso WhatsApp com a mensagem pronta. Se não abrir sozinho, toque no botão abaixo.</p>
+  <a class="btn" id="abrir" href="https://wa.me/5511965419449?text=Ol%C3%A1%21%20J%C3%A1%20fiz%20a%20Forma%C3%A7%C3%A3o%20em%20Virtologia%20com%20voc%C3%AAs%20e%20quero%20saber%20como%20fa%C3%A7o%20para%20renovar%20a%20minha%20forma%C3%A7%C3%A3o.%20%28Renova%C3%A7%C3%A3o%29">Abrir o WhatsApp</a>
+  <small>Atendimento da equipe da Formação · <span style="white-space:nowrap">11 96541-9449</span></small>
+</main>
+<script>
+(function () {
+  "use strict";
+  var WHATSAPP = {
+    numero: "5511965419449",
+    mensagem: "Olá! Já fiz a Formação em Virtologia com vocês e quero saber como faço para renovar a minha formação. (Renovação)"
+  };
+  var link = "https://wa.me/" + WHATSAPP.numero + "?text=" + encodeURIComponent(WHATSAPP.mensagem);
+  var botao = document.getElementById("abrir");
+  botao.href = link;
+  function medir(automatico) {
+    try { if (window.fbq) fbq("trackCustom", "WhatsAppClick", { content_name: "Renovação da Formação", automatico: automatico ? "sim" : "nao" }); } catch (e) {}
+    try { if (window.gtag) gtag("event", "whatsapp_click", { pagina: "renovar", automatico: automatico ? "sim" : "nao" }); } catch (e) {}
+  }
+  botao.addEventListener("click", function () { medir(false); });
+  /* abre sozinho depois de um instante, para a medição registrar a visita */
+  medir(true);
+  /* replace: quem voltar do WhatsApp não cai de novo nesta página */
+  setTimeout(function () { location.replace(link); }, 900);
+})();
+</script>
+</body>
+</html>

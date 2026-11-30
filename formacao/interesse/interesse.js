@@ -63,14 +63,15 @@
 
   /* ---------- link do WhatsApp (o mesmo no botão e na abertura automática) ---------- */
   /* "Black Friday" no fim da mensagem: só para quem veio de anúncio (ou com "black"
-     no utm_campaign) e só até a data de config.js */
+     ou "bf" no utm_campaign, como bf_formacao_2026) e só até a data de config.js */
   function marcaBlack() {
     var bf = CFG.blackFriday, O = window.IVOrigem;
     if (!bf || !bf.ate || !(Date.now() < Date.parse(bf.ate)) || !O || !O.toques) return "";
-    var t = O.toques(), u = t.ultimo || t.primeiro || {};
-    var camp = String(u.campanha || (O.ler ? O.ler().utm_campaign : "") || "");
+    var t = O.toques(), u = t.ultimo || t.primeiro || {}, o = O.ler ? O.ler() : {};
+    var camp = String(u.campanha || o.utm_campaign || "");
     var canal = O.canalAtual ? O.canalAtual() : u.canal;
-    return (canal === "anuncio" || /black/i.test(camp)) ? (bf.marca || "Black Friday") : "";
+    var anuncio = canal === "anuncio" || !!o.fbclid || /paid/i.test(o.utm_medium || "");
+    return (anuncio || /black|(^|[_-])bf([_-]|$)/i.test(camp)) ? (bf.marca || "Black Friday") : "";
   }
   function linkWhats() {
     var wpp = (EMBED && CFG.linkWhatsappPaginaFormacao) || CFG.linkWhatsapp;

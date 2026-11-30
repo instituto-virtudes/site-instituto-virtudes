@@ -177,12 +177,16 @@
     if (/mail\./.test(h)) return "email";
     return "site_externo";
   }
+  /* quando o navegador bloqueia o localStorage (acontece em alguns navegadores
+     dentro de aplicativos), os toques da visita atual ficam guardados na memória
+     da página, para o canal não cair em "direto" */
+  var toquesMemoria = null;
   function lerToques() {
     try {
       var t = JSON.parse(localStorage.getItem(CHAVE_TOQUES) || "null");
       if (t && t.primeiro && Date.now() - Date.parse(t.primeiro.em) < VALIDADE) return t;
     } catch (e) {}
-    return null;
+    return toquesMemoria;
   }
   (function registrarToque() {
     var q = new URLSearchParams(location.search), agora = new Date().toISOString();
@@ -202,6 +206,7 @@
     if (!t.primeiro) t.primeiro = toque || { canal: "direto", pagina: path.slice(0, 120), em: agora };
     if (toque) t.ultimo = toque;
     if (!t.ultimo) t.ultimo = t.primeiro;
+    toquesMemoria = t;
     try { localStorage.setItem(CHAVE_TOQUES, JSON.stringify(t)); } catch (e) {}
   })();
   function toques() { return lerToques() || { primeiro: null, ultimo: null, pontos: {} }; }
