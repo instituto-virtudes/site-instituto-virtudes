@@ -133,6 +133,31 @@ window.AULAS_CONFIG = {
           /* CONFIRMAR: é o mesmo grupo da aula de 09/11. Se houver grupo novo, troque aqui e no Supabase. */
           grupoUrl: "https://chat.whatsapp.com/EsvtD5YU9XOGSMClks7e5B?mode=gi_t"
         },
+        {
+          id: "virtologia-20261202-1900",
+          inicio: "2026-12-02T19:00:00-03:00",
+          duracaoMinutos: 150,
+          titulo: "Para Além de Maslow: A Matriz das 51 Necessidades Humanas na Clínica Terapêutica",
+          subtitulo: "Como a neurobiologia e as diferentes estruturas cerebrais explicam as raízes reais da motivação humana",
+          destaques: ["51 Necessidades Humanas"],
+          apresentacao: [
+            "Nesta aula aberta, o Dr. Eduardo Casarotto vai além da pirâmide de Maslow e apresenta a matriz das 51 necessidades humanas, como a Virtologia lê aquilo que move cada pessoa, e como essa leitura entra na clínica terapêutica.",
+            "A aula mostra como a neurobiologia e as diferentes estruturas cerebrais explicam as raízes reais da motivação humana.",
+            "Há casos em que a dificuldade de uma pessoa vem de uma necessidade desequilibrada, algo mais biológico do que psíquico. Saber ler as necessidades ajuda a entender de onde vem um comportamento e a escolher melhor o manejo de cada pessoa."
+          ],
+          temas: [
+            "Para além da pirâmide de Maslow.",
+            "A matriz das 51 necessidades humanas.",
+            "Como a neurobiologia explica as raízes reais da motivação humana.",
+            "O papel das diferentes estruturas cerebrais na motivação.",
+            "As 51 necessidades humanas na clínica terapêutica."
+          ],
+          materiaisBonus: false,   /* esta aula não tem material bônus em PDF */
+          capa: "img/aulas/virtologia-2026-12-02-og.jpg",
+          foto: "img/aulas/virtologia-2026-12-02-foto.webp",   /* só o Eduardo, recortado, sem texto */
+          capaAlt: "Capa da aula: Para Além de Maslow, a Matriz das 51 Necessidades Humanas na Clínica Terapêutica. Gratuita e ao vivo, 2 de dezembro, 19h.",
+          grupoUrl: "https://chat.whatsapp.com/EsvtD5YU9XOGSMClks7e5B?mode=gi_t"
+        },
         /* PRÓXIMA AULA SEM DATA (lista de espera)
            Só aparece quando não há nenhuma aula com data pela frente. As páginas
            não mostram tema nem data: a pessoa se inscreve para "a próxima aula ao
