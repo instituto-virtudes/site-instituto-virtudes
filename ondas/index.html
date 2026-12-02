@@ -2,6 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Meta Pixel e Google Tag carregam logo depois que a página abre (no primeiro movimento da pessoa ou em 3,5 s),
+   para não travar a abertura no celular. Nada se perde: os eventos esperam na fila e saem quando carregam. */
+(function(){var fila=[],ok=false,ev=["pointerdown","keydown","touchstart","mousemove","wheel"];
+function vai(e){if(ok||(e&&e.isTrusted===false))return;ok=true;ev.forEach(function(t){removeEventListener(t,vai,true)});removeEventListener("scroll",vai);fila.forEach(function(f){f()});}
+window.ivDepois=function(f){ok?f():fila.push(f)};
+ev.forEach(function(t){addEventListener(t,vai,{capture:true,passive:true})});
+addEventListener("scroll",vai,{passive:true});
+addEventListener("load",function(){setTimeout(vai,3500)});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>As Três Ondas do Trabalho | Eduardo Casarotto</title>
 <meta name="description" content="Entenda o modelo de sobrevivência, importância e propósito no trabalho e a sua relação com o futuro das organizações.">
@@ -158,7 +168,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
+ivDepois(function(){s.parentNode.insertBefore(t,s)})}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '386437925348155');
 fbq('track', 'PageView');
@@ -168,7 +178,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 /></noscript>
 <!-- Fim Meta Pixel -->
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N"></script>
+<script>ivDepois(function(){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N";document.head.appendChild(g)});</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -540,7 +550,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 
     <p>As três ondas, as faixas de evolução organizacional, os cinco filtros e os 34 componentes de um sistema humanizado <strong>são o conteúdo da Pós-graduação em Sistemas Humanizados</strong>.</p>
 
-    <p>São 15 módulos e 360 horas, com certificação da FACEO - Faculdade Centro Oeste, instituição credenciada pelo MEC. E há outros dois caminhos, conforme o seu momento:</p>
+    <p>São 15 módulos e 360 horas, com certificação de instituição de ensino credenciada pelo MEC. E há outros dois caminhos, conforme o seu momento:</p>
     <div class="trilha">
       <div>
         <p class="tr-tipo">Aula aberta · gratuita</p>
@@ -561,7 +571,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <div class="principal">
         <p class="tr-tipo">Pós-graduação lato sensu</p>
         <h3>Pós-graduação em Sistemas Humanizados</h3>
-        <p>Para estudar em profundidade, <strong>num programa acadêmico com aulas, avaliações, TCC e certificação.</strong></p>
+        <p>Para estudar em profundidade, <strong>num programa acadêmico com aulas, avaliações e certificação.</strong></p>
         <a class="btn" href="../pos-sistemas/">Conhecer a pós-graduação</a>
       </div>
     </div>

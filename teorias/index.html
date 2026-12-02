@@ -2,6 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Meta Pixel e Google Tag carregam logo depois que a página abre (no primeiro movimento da pessoa ou em 3,5 s),
+   para não travar a abertura no celular. Nada se perde: os eventos esperam na fila e saem quando carregam. */
+(function(){var fila=[],ok=false,ev=["pointerdown","keydown","touchstart","mousemove","wheel"];
+function vai(e){if(ok||(e&&e.isTrusted===false))return;ok=true;ev.forEach(function(t){removeEventListener(t,vai,true)});removeEventListener("scroll",vai);fila.forEach(function(f){f()});}
+window.ivDepois=function(f){ok?f():fila.push(f)};
+ev.forEach(function(t){addEventListener(t,vai,{capture:true,passive:true})});
+addEventListener("scroll",vai,{passive:true});
+addEventListener("load",function(){setTimeout(vai,3500)});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Virtologia diante de outras grandes teorias | Instituto Virtudes</title>
 <meta name="description" content="A Virtologia foi julgada pelas mesmas seis perguntas que um manual internacional usa para julgar as dezoito maiores teorias da personalidade, de Freud até hoje.">
@@ -41,7 +51,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
+ivDepois(function(){s.parentNode.insertBefore(t,s)})}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '386437925348155');
 fbq('track', 'PageView');
@@ -51,7 +61,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 /></noscript>
 <!-- Fim Meta Pixel -->
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N"></script>
+<script>ivDepois(function(){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N";document.head.appendChild(g)});</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}

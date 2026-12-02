@@ -2,6 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Meta Pixel e Google Tag carregam logo depois que a página abre (no primeiro movimento da pessoa ou em 3,5 s),
+   para não travar a abertura no celular. Nada se perde: os eventos esperam na fila e saem quando carregam. */
+(function(){var fila=[],ok=false,ev=["pointerdown","keydown","touchstart","mousemove","wheel"];
+function vai(e){if(ok||(e&&e.isTrusted===false))return;ok=true;ev.forEach(function(t){removeEventListener(t,vai,true)});removeEventListener("scroll",vai);fila.forEach(function(f){f()});}
+window.ivDepois=function(f){ok?f():fila.push(f)};
+ev.forEach(function(t){addEventListener(t,vai,{capture:true,passive:true})});
+addEventListener("scroll",vai,{passive:true});
+addEventListener("load",function(){setTimeout(vai,3500)});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sistemas Humanizados (Humanização 2.0): o que são | Instituto Virtudes</title>
 <meta name="description" content="Entenda por que o futuro é construir organizações compatíveis com o ser humano, o debate internacional sobre o tema e a proposta de Eduardo Casarotto.">
@@ -147,7 +157,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
+ivDepois(function(){s.parentNode.insertBefore(t,s)})}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '386437925348155');
 fbq('track', 'PageView');
@@ -157,7 +167,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 /></noscript>
 <!-- Fim Meta Pixel -->
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N"></script>
+<script>ivDepois(function(){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N";document.head.appendChild(g)});</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -462,7 +472,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <div class="principal">
         <p class="tr-tipo">Pós-graduação lato sensu</p>
         <h3>Pós-graduação em Sistemas Humanizados</h3>
-        <p>Para estudar em profundidade, <strong>num programa acadêmico com aulas, avaliações, TCC e certificação.</strong></p>
+        <p>Para estudar em profundidade, <strong>num programa acadêmico com aulas, avaliações e certificação.</strong></p>
         <a class="btn" href="../pos-sistemas/">Conhecer a pós-graduação</a>
       </div>
     </div>
@@ -942,7 +952,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
     </div>
 
     <h3>Onde estudar isso a fundo</h3>
-    <p>A Pós-graduação em Sistemas Humanizados tem 15 módulos e 360 horas. Vai do funcionamento humano, com personalidade, temperamento e as 51 necessidades, até a construção do sistema dentro da organização, incluindo a gestão dos riscos psicossociais que a NR-1 passou a tratar expressamente. A certificação é da FACEO - Faculdade Centro Oeste, instituição credenciada pelo MEC.</p>
+    <p>A Pós-graduação em Sistemas Humanizados tem 15 módulos e 360 horas. Vai do funcionamento humano, com personalidade, temperamento e as 51 necessidades, até a construção do sistema dentro da organização, incluindo a gestão dos riscos psicossociais que a NR-1 passou a tratar expressamente. A certificação é de instituição de ensino credenciada pelo MEC.</p>
   </div>
 </section>
 

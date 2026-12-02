@@ -2,6 +2,25 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Endereços do site antigo: se a pasta de redirecionamento não for encontrada (por exemplo, por causa do acento
+   no nome), esta página leva a pessoa para a página nova equivalente. */
+(function(){var enderecosAntigos={"/aulona-top-virtologia":"/virtologia/","/cópia-curso-de-neuroplasticidade":"/formacoes/",
+"/contact-8":"/contato/","/dntp":"/formacoes/","/event-list":"/palestras/","/linhadasvirtudes":"/virtologia/",
+"/política-de-privacidade":"/privacidade/","/product-page/livro-manual-de-desenvolvimento-humano-em-virtudes":"/manual/"};
+var c;try{c=decodeURIComponent(location.pathname).normalize("NFC").toLowerCase().replace(/\/+$/,"");}catch(e){return;}
+if(enderecosAntigos[c])location.replace(enderecosAntigos[c]);})();
+</script>
+<script>
+/* Meta Pixel e Google Tag carregam logo depois que a página abre (no primeiro movimento da pessoa ou em 3,5 s),
+   para não travar a abertura no celular. Nada se perde: os eventos esperam na fila e saem quando carregam. */
+(function(){var fila=[],ok=false,ev=["pointerdown","keydown","touchstart","mousemove","wheel"];
+function vai(e){if(ok||(e&&e.isTrusted===false))return;ok=true;ev.forEach(function(t){removeEventListener(t,vai,true)});removeEventListener("scroll",vai);fila.forEach(function(f){f()});}
+window.ivDepois=function(f){ok?f():fila.push(f)};
+ev.forEach(function(t){addEventListener(t,vai,{capture:true,passive:true})});
+addEventListener("scroll",vai,{passive:true});
+addEventListener("load",function(){setTimeout(vai,3500)});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Página não encontrada | Instituto Virtudes</title>
 <meta name="robots" content="noindex">
@@ -15,7 +34,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
+ivDepois(function(){s.parentNode.insertBefore(t,s)})}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '386437925348155');
 fbq('track', 'PageView');

@@ -2,6 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Meta Pixel e Google Tag carregam logo depois que a página abre (no primeiro movimento da pessoa ou em 3,5 s),
+   para não travar a abertura no celular. Nada se perde: os eventos esperam na fila e saem quando carregam. */
+(function(){var fila=[],ok=false,ev=["pointerdown","keydown","touchstart","mousemove","wheel"];
+function vai(e){if(ok||(e&&e.isTrusted===false))return;ok=true;ev.forEach(function(t){removeEventListener(t,vai,true)});removeEventListener("scroll",vai);fila.forEach(function(f){f()});}
+window.ivDepois=function(f){ok?f():fila.push(f)};
+ev.forEach(function(t){addEventListener(t,vai,{capture:true,passive:true})});
+addEventListener("scroll",vai,{passive:true});
+addEventListener("load",function(){setTimeout(vai,3500)});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Instituto Virtudes | Virtologia e Sistemas Humanizados</title>
@@ -195,7 +205,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
+ivDepois(function(){s.parentNode.insertBefore(t,s)})}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '386437925348155');
 fbq('track', 'PageView');
@@ -205,13 +215,60 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 /></noscript>
 <!-- Fim Meta Pixel -->
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N"></script>
+<script>ivDepois(function(){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N";document.head.appendChild(g)});</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
   gtag('config', 'G-3XCMQHKG5N');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://institutovirtudes.com.br/#organizacao",
+      "name": "Instituto Virtudes",
+      "legalName": "DCM Instituto Virtudes de Treinamento LTDA",
+      "taxID": "33.247.144/0001-04",
+      "url": "https://institutovirtudes.com.br/",
+      "logo": "https://institutovirtudes.com.br/img/og-padrao.jpg",
+      "email": "grupo@institutovirtudes.com.br",
+      "address": { "@type": "PostalAddress", "addressLocality": "Campinas", "addressRegion": "SP", "addressCountry": "BR" },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "telephone": "+55-64-99642-8026",
+        "availableLanguage": "Portuguese"
+      },
+      "founder": { "@id": "https://institutovirtudes.com.br/#eduardo-casarotto" },
+      "knowsAbout": ["Virtologia", "Sistemas Humanizados", "Humanização 2.0", "Neuroplasticidade", "Desenvolvimento humano"],
+      "sameAs": []
+    },
+    {
+      "@type": "Person",
+      "@id": "https://institutovirtudes.com.br/#eduardo-casarotto",
+      "name": "Eduardo Casarotto",
+      "honorificPrefix": "Dr.",
+      "worksFor": { "@id": "https://institutovirtudes.com.br/#organizacao" },
+      "knowsAbout": ["Virtologia", "Sistemas Humanizados", "Neuroplasticidade"],
+      "sameAs": [
+        "https://www.instagram.com/eduardocasarottooficial/",
+        "https://www.tiktok.com/@eduardocasarottooficial"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://institutovirtudes.com.br/#site",
+      "name": "Instituto Virtudes",
+      "url": "https://institutovirtudes.com.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://institutovirtudes.com.br/#organizacao" }
+    }
+  ]
+}
 </script>
 </head>
 <body class="home">
@@ -616,7 +673,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
   <div class="wrap-largo">
     <div class="rodape-cols">
       <div>
-        <h4><a href="virtologia/">Virtologia</a></h4>
+        <h3 class="n4"><a href="virtologia/">Virtologia</a></h3>
         <ul>
           <li><a href="terapeutas/">Terapia gratuita</a></li>
           <li><a href="teorias/">Diante de outras grandes teorias</a></li>
@@ -628,7 +685,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
         </ul>
       </div>
       <div>
-        <h4><a href="sistemas/">Humanização 2.0</a></h4>
+        <h3 class="n4"><a href="sistemas/">Humanização 2.0</a></h3>
         <ul>
           <li><a href="sistemas/#evidencias">Evidências internacionais</a></li>
           <li><a href="aula2/">Aula aberta sobre a NR-1</a></li>
@@ -640,7 +697,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
         </ul>
       </div>
       <div>
-        <h4><a href="formacoes/">Formações e cursos</a></h4>
+        <h3 class="n4"><a href="formacoes/">Formações e cursos</a></h3>
         <ul>
           <li><a href="formacao/">Formação em Virtologia</a></li>
           <li><a href="pos-sistemas/">Pós-graduação em Sistemas Humanizados</a></li>
@@ -649,7 +706,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
         </ul>
       </div>
       <div>
-        <h4><a href="livros/">Livros</a></h4>
+        <h3 class="n4"><a href="livros/">Livros</a></h3>
         <ul>
           <li><a href="fundamentos/">Fundamentos da Virtologia</a></li>
           <li><a href="manual/">Manual de Desenvolvimento Humano em Virtudes</a></li>
@@ -660,7 +717,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
         </ul>
       </div>
       <div>
-        <h4><a href="futuro/">Trazemos o Futuro</a></h4>
+        <h3 class="n4"><a href="futuro/">Trazemos o Futuro</a></h3>
         <div class="redes">
           <a href="https://www.instagram.com/eduardocasarottooficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/icone-instagram.svg" alt=""></a>
           <a href="https://linktw.in/qrGGUW" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/icone-youtube.svg" alt=""></a>

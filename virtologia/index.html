@@ -2,6 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Meta Pixel e Google Tag carregam logo depois que a página abre (no primeiro movimento da pessoa ou em 3,5 s),
+   para não travar a abertura no celular. Nada se perde: os eventos esperam na fila e saem quando carregam. */
+(function(){var fila=[],ok=false,ev=["pointerdown","keydown","touchstart","mousemove","wheel"];
+function vai(e){if(ok||(e&&e.isTrusted===false))return;ok=true;ev.forEach(function(t){removeEventListener(t,vai,true)});removeEventListener("scroll",vai);fila.forEach(function(f){f()});}
+window.ivDepois=function(f){ok?f():fila.push(f)};
+ev.forEach(function(t){addEventListener(t,vai,{capture:true,passive:true})});
+addEventListener("scroll",vai,{passive:true});
+addEventListener("load",function(){setTimeout(vai,3500)});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>O que é a Virtologia | Instituto Virtudes</title>
 <meta name="description" content="Virtudes, quando desenvolvidas por neuroplasticidade, tratam saúde mental. Virtude aqui não é valor moral: é um caminho neural que se constrói com repetição.">
@@ -16,6 +26,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Instituto Virtudes">
+<meta property="article:modified_time" content="2026-11-30">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="O que é a Virtologia">
 <meta name="twitter:description" content="Virtudes, quando desenvolvidas por neuroplasticidade, tratam saúde mental. Essa frase é literal.">
@@ -38,7 +49,7 @@
 .cards3{grid-template-columns:repeat(3,1fr)}
 .cards4{grid-template-columns:repeat(4,1fr)}
 .cards3 > div,.cards4 > div{border:1px solid var(--borda);border-radius:var(--raio-card);padding:22px 20px}
-.cards3 h4,.cards4 h4{font-size:17px;color:var(--azul);margin-bottom:8px}
+.cards3 h4,.cards4 h4,.cards3 h3.n4,.cards4 h3.n4{font-size:17px;color:var(--azul);margin-bottom:8px}
 .cards3 p,.cards4 p{font-size:14.5px;line-height:1.55;margin:0;color:var(--texto)}
 
 .cadeia{margin:32px 0;list-style:none;padding:0}
@@ -49,7 +60,7 @@
   font-family:var(--fonte);font-size:15px;font-weight:600;
   display:flex;align-items:center;justify-content:center;line-height:1}
 .cadeia .conteudo{flex:1;min-width:0}
-.cadeia h4{font-size:17px;margin:0 0 6px;line-height:1.3}
+.cadeia h4,.cadeia h3.n4{font-size:17px;margin:0 0 6px;line-height:1.3}
 .cadeia p{font-size:15.5px;line-height:1.6;margin:0}
 
 .formula{background:var(--claro);border:1px solid var(--borda);border-radius:var(--raio-card);
@@ -60,7 +71,7 @@
 .termos > div{border:1px solid var(--borda);border-radius:var(--raio-card);padding:20px}
 .termos span{display:inline-block;font-family:var(--fonte);font-size:19px;font-weight:700;
   color:var(--azul);margin-bottom:6px}
-.termos h4{font-size:16px;margin-bottom:6px}
+.termos h4,.termos h3.n4{font-size:16px;margin-bottom:6px}
 .termos p{font-size:14.5px;line-height:1.55;margin:0;color:var(--apoio)}
 
 .caixa h3{font-size:19px;margin-bottom:12px}
@@ -212,7 +223,7 @@
 .fx-legenda i{display:inline-block;width:14px;height:14px;border-radius:3px}
 .desfechos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .desfechos3 > div{border-radius:var(--raio-card);padding:16px 16px 18px;border:1px solid var(--borda);border-top-width:4px;background:#fff}
-.desfechos3 h4{font-size:17px;margin:0 0 6px}
+.desfechos3 h4,.desfechos3 h3.n4{font-size:17px;margin:0 0 6px}
 .desfechos3 p{font-size:14.5px;line-height:1.5;color:var(--apoio);margin:0}
 .desfechos3 .d-bem{border-top-color:#2E6B4F}
 .desfechos3 .d-nao{border-top-color:#9AA3AF}
@@ -297,7 +308,7 @@ i.r-dois{background:linear-gradient(135deg,var(--sno) 50%,var(--sne) 50%)}
 }
 .cards2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:32px 0}
 .cards2 > div{border:1px solid var(--borda);border-radius:var(--raio-card);padding:24px 22px}
-.cards2 h4{font-size:18px;color:var(--azul);margin-bottom:10px;line-height:1.3}
+.cards2 h4,.cards2 h3.n4{font-size:18px;color:var(--azul);margin-bottom:10px;line-height:1.3}
 .cards2 p{font-size:15px;line-height:1.6;margin:0}
 @media (max-width:640px){.cards2{grid-template-columns:1fr;gap:14px}}
 /* convite final */
@@ -353,6 +364,9 @@ details.refs li{font-size:13.5px;line-height:1.55;color:var(--apoio);margin:0;pa
   details.refs ul{padding:0 18px 18px}
   .refs-nota{padding:0 18px}
 }
+/* vídeos 16:9 com capa leve: o YouTube só carrega no clique (js/site.js, o mesmo do player 4:5) */
+.video-leve{position:relative;overflow:hidden;border-radius:var(--raio-card)}
+.video-leve .video45-capa img{object-fit:cover}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -362,7 +376,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
+ivDepois(function(){s.parentNode.insertBefore(t,s)})}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '386437925348155');
 fbq('track', 'PageView');
@@ -372,13 +386,52 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 /></noscript>
 <!-- Fim Meta Pixel -->
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N"></script>
+<script>ivDepois(function(){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N";document.head.appendChild(g)});</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
   gtag('config', 'G-3XCMQHKG5N');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://institutovirtudes.com.br/virtologia/#termo",
+      "name": "Virtologia",
+      "description": "Virtologia (de virtude + -logia: o estudo das virtudes) é uma escola clínico-filosófica de desenvolvimento humano baseada em neurologia, criada pelo Dr. Eduardo Casarotto, que trata as virtudes como novos caminhos neurais construídos por neuroplasticidade. Não confundir com virologia, o estudo dos vírus.",
+      "url": "https://institutovirtudes.com.br/virtologia/",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://institutovirtudes.com.br/virtologia/#artigo",
+      "headline": "O que é a Virtologia",
+      "about": { "@id": "https://institutovirtudes.com.br/virtologia/#termo" },
+      "author": { "@type": "Person", "@id": "https://institutovirtudes.com.br/#eduardo-casarotto", "name": "Eduardo Casarotto" },
+      "publisher": { "@type": "Organization", "@id": "https://institutovirtudes.com.br/#organizacao", "name": "Instituto Virtudes" },
+      "image": "https://institutovirtudes.com.br/img/og-padrao.jpg",
+      "inLanguage": "pt-BR",
+      "dateModified": "2026-11-30",
+      "mainEntityOfPage": "https://institutovirtudes.com.br/virtologia/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "O que é Virtologia?", "acceptedAnswer": { "@type": "Answer", "text": "É uma escola clínico-filosófica de desenvolvimento humano baseada em neurologia, criada pelo Dr. Eduardo Casarotto. Na Virtologia, virtude não é valor moral: é um novo caminho neural que se constrói com repetição." } },
+        { "@type": "Question", "name": "Virtologia é a mesma coisa que virologia?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Virologia (de vírus) é o ramo da biologia que estuda os vírus. Virtologia (de virtude) é o estudo das virtudes como novos caminhos neurais, criado pelo Dr. Eduardo Casarotto." } },
+        { "@type": "Question", "name": "Quem criou a Virtologia?", "acceptedAnswer": { "@type": "Answer", "text": "O Dr. Eduardo Casarotto, fundador do Instituto Virtudes. A base do método está no livro Fundamentos da Virtologia." } },
+        { "@type": "Question", "name": "Quantas virtudes a Virtologia estuda?", "acceptedAnswer": { "@type": "Answer", "text": "33 virtudes. Cada uma tem um exercício próprio de neuroplasticidade." } },
+        { "@type": "Question", "name": "Qual a diferença entre Virtologia, psicanálise e TCC?", "acceptedAnswer": { "@type": "Answer", "text": "A Virtologia se apoia nessas linhas. A psicanálise descreveu o inconsciente; a terapia cognitivo-comportamental mostrou que o pensamento pode ser examinado e corrigido. A Virtologia acrescenta a pergunta seguinte: qual caminho neural construir, e um protocolo para construí-lo." } },
+        { "@type": "Question", "name": "Em que a Virtologia se apoia?", "acceptedAnswer": { "@type": "Answer", "text": "Ela propõe uma arquitetura própria, mas cada mecanismo que usa é confrontado com autores estabelecidos: Kandel (memória de longo prazo), Hebb (conexões por repetição), Squire (memória declarativa e procedimental), Damásio (emoção e decisão), Ebbinghaus e Bjork (repetição espaçada), entre outros." } },
+        { "@type": "Question", "name": "Onde aprender Virtologia?", "acceptedAnswer": { "@type": "Answer", "text": "Na Formação em Virtologia do Instituto Virtudes, com mais de 60 aulas, e nos livros da Editora Virtudes." } }
+      ]
+    }
+  ]
+}
 </script>
 </head>
 <body>
@@ -452,6 +505,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
     <p class="kicker">Virtologia</p>
     <h1>Virtudes, quando desenvolvidas por neuroplasticidade, tratam saúde mental</h1>
     <p class="lead">Essa frase soa estranha na primeira leitura. Vale ler de novo, porque ela é literal: virtude aqui não é valor moral, é <strong>um conjunto de redes neurais</strong> que se constrói com exercícios de neuroplasticidade.</p>
+    <p class="lead"><strong>A Virtologia (de <em>virtude</em> + <em>-logia</em>: o estudo das virtudes) é uma escola clínico-filosófica de desenvolvimento humano baseada em neurologia, criada pelo Dr. Eduardo Casarotto, que trata as virtudes como novos caminhos neurais construídos por neuroplasticidade, e não como valores morais.</strong> Cada virtude é uma memória procedimental que se grava com exercícios repetidos ao longo dos dias. A Virtologia mapeia 33 virtudes e explica o comportamento pela interação entre temperamento, caráter, virtudes e aparelho psíquico. É ensinada na Formação em Virtologia do Instituto Virtudes e está descrita no livro <em>Fundamentos da Virtologia</em> (Editora Virtudes).</p>
 
     <nav class="indice" aria-label="Conteúdo desta página">
       <p class="indice-titulo">Nesta página</p>
@@ -487,7 +541,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
     <h2>Como a neuroplasticidade de virtudes muda fisicamente o cérebro e estrutura a saúde mental</h2>
     <p class="lead">A fórmula PRF = (I × E) × FA × PO × PS × LV mostra como cada pessoa enxerga o que acontece e como reage. Com ela dá para descobrir o que está travado na pessoa e como tratar aquilo.</p>
     <p>Nesta aula tirada da Formação em Virtologia, uma entre mais de 60, o Dr. Eduardo Casarotto apresenta a base do método: o que constrói o jeito de uma pessoa enxergar e reagir, e por que <strong>mudar isso não é questão de entender, e sim de mudar a estrutura do cérebro</strong>. E, principalmente, qual estrutura precisa ser construída.</p>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/T9WzaKo6gmc?rel=0" title="Aula aberta 1 do Instituto Virtudes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="video video-leve"><button type="button" class="video45-capa" data-yt="T9WzaKo6gmc" data-titulo="Aula aberta 1 do Instituto Virtudes" aria-label="Assistir ao vídeo: Aula aberta 1 do Instituto Virtudes"><img src="https://i.ytimg.com/vi/T9WzaKo6gmc/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="video45-play" aria-hidden="true"></span></button></div>
     <div class="convite-vivo" data-trilha="virtologia" data-pagina="virtologia"></div>
   </div>
 </section>
@@ -500,26 +554,26 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 
     <div class="cards2">
       <div>
-        <h4>Psicanálise</h4>
+        <h3 class="n4">Psicanálise</h3>
         <p>Descreveu o inconsciente e mostrou que muito do que fazemos não passa pela nossa decisão. <strong>A Virtologia acrescenta um método para construir estrutura nova</strong>, em vez de só trazer para a consciência o que estava escondido.</p>
       </div>
       <div>
-        <h4>Terapia cognitivo-comportamental</h4>
+        <h3 class="n4">Terapia cognitivo-comportamental</h3>
         <p>Mostrou que o pensamento pode ser examinado e corrigido, e criou técnicas que funcionam para diminuir sintoma. <strong>A Virtologia faz a pergunta seguinte: qual estrutura construir?</strong></p>
       </div>
       <div>
-        <h4>Terapias holísticas e integrativas</h4>
+        <h3 class="n4">Terapias holísticas e integrativas</h3>
         <p>Trouxeram de volta a ideia de que a pessoa é uma coisa só, corpo e história juntos. <strong>A Virtologia acrescenta a explicação do que acontece no cérebro</strong>, escrita de um jeito que pode ser testada.</p>
       </div>
       <div>
-        <h4>Neurociência aplicada à terapia</h4>
+        <h3 class="n4">Neurociência aplicada à terapia</h3>
         <p>Mostrou que compreender não basta. <strong>A Virtologia parte disso e vai adiante:</strong> neuroplasticidade é neutra, constrói tanto o que faz bem quanto o que adoece.</p>
       </div>
     </div>
 
     <p>E cada mecanismo que ela usa tem fonte. <a href="#bases">Veja em que a Virtologia se apoia</a>, autor por autor.</p>
 
-    <p>Se quiser ver a comparação completa, a Virtologia foi julgada pelas mesmas seis perguntas que um manual internacional usa para julgar as dezoito maiores teorias da personalidade. <a href="../teorias/">Clique aqui</a>.</p>
+    <p>Se quiser ver a comparação completa, a Virtologia foi julgada pelas mesmas seis perguntas que um manual internacional usa para julgar as dezoito maiores teorias da personalidade. <a href="../teorias/">Veja a Virtologia diante de outras grandes teorias</a>.</p>
   </div>
 </section>
 
@@ -782,15 +836,15 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 
     <div class="cards3">
       <div>
-        <h4>Neuroplasticidade</h4>
+        <h3 class="n4">Neuroplasticidade</h3>
         <p>A capacidade que o cérebro tem de mudar fisicamente com aquilo que a pessoa repete.</p>
       </div>
       <div>
-        <h4>Memória de longo prazo</h4>
+        <h3 class="n4">Memória de longo prazo</h3>
         <p>A memória permanente. Aquela que funciona sem você precisar lembrar dela.</p>
       </div>
       <div>
-        <h4>Exercício de neuroplasticidade</h4>
+        <h3 class="n4">Exercício de neuroplasticidade</h3>
         <p>O treino específico que leva uma virtude da primeira para a segunda.</p>
       </div>
     </div>
@@ -935,35 +989,35 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <li>
         <span class="num">1</span>
         <div class="conteudo">
-          <h4>Tronco cerebral</h4>
+          <h3 class="n4">Tronco cerebral</h3>
           <p>A parte mais antiga, com uma mensagem de sobrevivência: sem um lugar no grupo, estou em risco.</p>
         </div>
       </li>
       <li>
         <span class="num">2</span>
         <div class="conteudo">
-          <h4>Estriado ventral</h4>
+          <h3 class="n4">Estriado ventral</h3>
           <p>O circuito de recompensa. É onde essa urgência vira uma conta: <strong>quanto eu valho em relação aos outros.</strong></p>
         </div>
       </li>
       <li>
         <span class="num">3</span>
         <div class="conteudo">
-          <h4>Córtex pré-frontal medial e cingulado posterior</h4>
+          <h3 class="n4">Córtex pré-frontal medial e cingulado posterior</h3>
           <p>As regiões que a pessoa usa quando pensa em si mesma. É aqui que a conta é colada no "eu": deixa de ser <em>eu perdi essa</em> e vira <strong><em>eu sou menos</em></strong>.</p>
         </div>
       </li>
       <li>
         <span class="num">4</span>
         <div class="conteudo">
-          <h4>Ínsula</h4>
+          <h3 class="n4">Ínsula</h3>
           <p>Transforma isso em sensação no corpo: o calor no peito, o frio na espinha, o aperto. <strong>É o que faz a posição deixar de ser um dado e virar emoção sentida.</strong></p>
         </div>
       </li>
       <li>
         <span class="num">5</span>
         <div class="conteudo">
-          <h4>Sistema de mentalização</h4>
+          <h3 class="n4">Sistema de mentalização</h3>
           <p>Insere o olhar do outro, calibrando tudo pelo que a pessoa imagina que estão pensando dela.</p>
         </div>
       </li>
@@ -1138,19 +1192,19 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 
     <div class="cards4">
       <div>
-        <h4>Dopamina</h4>
+        <h3 class="n4">Dopamina</h3>
         <p>O mensageiro do prazer. Passa a <strong>responder mais ao vínculo de verdade e menos ao status</strong>.</p>
       </div>
       <div>
-        <h4>Serotonina</h4>
+        <h3 class="n4">Serotonina</h3>
         <p>Ligada ao controle dos impulsos. <strong>Segura melhor a pausa antes da reação.</strong></p>
       </div>
       <div>
-        <h4>Cortisol</h4>
+        <h3 class="n4">Cortisol</h3>
         <p>O hormônio do estresse. <strong>Para de deixar o corpo em alerta o tempo todo.</strong></p>
       </div>
       <div>
-        <h4>Oxitocina</h4>
+        <h3 class="n4">Oxitocina</h3>
         <p>Ligada ao afeto. <strong>Sustenta as relações</strong> que antes se desgastavam.</p>
       </div>
     </div>
@@ -1183,42 +1237,42 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 
     <div class="depoimentos">
       <figure>
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/54-DFhfCKFo?rel=0" title="Depoimento de Dâmaris sobre a Formação em Virtologia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video video-leve"><button type="button" class="video45-capa" data-yt="54-DFhfCKFo" data-titulo="Depoimento de Dâmaris sobre a Formação em Virtologia" aria-label="Assistir ao vídeo: Depoimento de Dâmaris sobre a Formação em Virtologia"><img src="https://i.ytimg.com/vi/54-DFhfCKFo/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="video45-play" aria-hidden="true"></span></button></div>
         <figcaption>
           <p class="dep-fala">"Melhorou o pânico e a ansiedade da minha paciente em apenas 14 dias."</p>
           <p class="dep-nome">Dâmaris · Psicóloga clínica</p>
         </figcaption>
       </figure>
       <figure>
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/zQtXvSPwbrc?rel=0" title="Depoimento de Carina sobre a Formação em Virtologia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video video-leve"><button type="button" class="video45-capa" data-yt="zQtXvSPwbrc" data-titulo="Depoimento de Carina sobre a Formação em Virtologia" aria-label="Assistir ao vídeo: Depoimento de Carina sobre a Formação em Virtologia"><img src="https://i.ytimg.com/vi/zQtXvSPwbrc/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="video45-play" aria-hidden="true"></span></button></div>
         <figcaption>
           <p class="dep-fala">"Não tem como não falar que é revolucionário. Depois que você conhece, não tem como não trabalhar com isso."</p>
           <p class="dep-nome">Carina · Neuropsicopedagoga, psicanalista e terapeuta ABA</p>
         </figcaption>
       </figure>
       <figure>
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/WD7Zjkop8-o?rel=0" title="Depoimento de Fernanda sobre a Formação em Virtologia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video video-leve"><button type="button" class="video45-capa" data-yt="WD7Zjkop8-o" data-titulo="Depoimento de Fernanda sobre a Formação em Virtologia" aria-label="Assistir ao vídeo: Depoimento de Fernanda sobre a Formação em Virtologia"><img src="https://i.ytimg.com/vi/WD7Zjkop8-o/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="video45-play" aria-hidden="true"></span></button></div>
         <figcaption>
           <p class="dep-fala">"É libertador. Para consultório, foi uma revolução e tanto."</p>
           <p class="dep-nome">Fernanda · Psicóloga clínica (TCC)</p>
         </figcaption>
       </figure>
       <figure>
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/9JgaqzV8Yck?rel=0" title="Depoimento de Grace Campos sobre a Formação em Virtologia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video video-leve"><button type="button" class="video45-capa" data-yt="9JgaqzV8Yck" data-titulo="Depoimento de Grace Campos sobre a Formação em Virtologia" aria-label="Assistir ao vídeo: Depoimento de Grace Campos sobre a Formação em Virtologia"><img src="https://i.ytimg.com/vi/9JgaqzV8Yck/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="video45-play" aria-hidden="true"></span></button></div>
         <figcaption>
           <p class="dep-fala">"A Virtologia é o 'como' de todas as terapias. Linguagem fácil, compreensível, onde qualquer um pode fazer."</p>
           <p class="dep-nome">Grace Campos · Psicanalista</p>
         </figcaption>
       </figure>
       <figure>
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/8SwPa8b4eFE?rel=0" title="Depoimento de Dinorá sobre a Formação em Virtologia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video video-leve"><button type="button" class="video45-capa" data-yt="8SwPa8b4eFE" data-titulo="Depoimento de Dinorá sobre a Formação em Virtologia" aria-label="Assistir ao vídeo: Depoimento de Dinorá sobre a Formação em Virtologia"><img src="https://i.ytimg.com/vi/8SwPa8b4eFE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="video45-play" aria-hidden="true"></span></button></div>
         <figcaption>
           <p class="dep-fala">"Quando você vai percebendo, você vê que aquela não é mais a mesma pessoa que comecei a atender."</p>
           <p class="dep-nome">Dinorá · Psicóloga especialista em autismo</p>
         </figcaption>
       </figure>
       <figure>
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/3LKJZyZLKN4?rel=0" title="Depoimento de Rosa sobre a Formação em Virtologia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video video-leve"><button type="button" class="video45-capa" data-yt="3LKJZyZLKN4" data-titulo="Depoimento de Rosa sobre a Formação em Virtologia" aria-label="Assistir ao vídeo: Depoimento de Rosa sobre a Formação em Virtologia"><img src="https://i.ytimg.com/vi/3LKJZyZLKN4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="video45-play" aria-hidden="true"></span></button></div>
         <figcaption>
           <p class="dep-fala">"Quando você vê, você já está agindo. Muito mais rápido e pontual do que outras terapias."</p>
           <p class="dep-nome">Rosa · Psicóloga</p>
@@ -1301,13 +1355,13 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
     <p>Duas pessoas passam pela mesma situação e saem dela de jeitos completamente diferentes. A fórmula explica por quê:</p>
 
     <div class="termos">
-      <div><span>PRF</span><h4>Percepção, Reação e Fluxo</h4><p>O resultado. Como a pessoa enxergou aquilo, como reagiu, e o quanto a vida dela flui depois.</p></div>
-      <div><span>E</span><h4>Estímulo</h4><p>O que aconteceu. O fato bruto, igual para todo mundo que estava ali.</p></div>
-      <div><span>I</span><h4>Intensidade</h4><p>O quanto aquele fato pesou para essa pessoa. A mesma frase é um comentário para um e uma facada para outro.</p></div>
-      <div><span>FA</span><h4>Faixa de Evolução neurológica</h4><p>Qual parte do cérebro está mandando na hora em que o estímulo chega.</p></div>
-      <div><span>PO</span><h4>Propulsores</h4><p>O que move essa pessoa agora: as necessidades, a falta que ela carrega, o propósito, a fase da vida em que está.</p></div>
-      <div><span>PS</span><h4>Personalidade</h4><p>Temperamento, caráter, identidade e couraça. Tudo o que ela construiu até aqui.</p></div>
-      <div><span>LV</span><h4>Leis da Vida</h4><p>Movimento, caos e servir. As regras que valem para qualquer pessoa, queira ela ou não.</p></div>
+      <div><span>PRF</span><h3 class="n4">Percepção, Reação e Fluxo</h3><p>O resultado. Como a pessoa enxergou aquilo, como reagiu, e o quanto a vida dela flui depois.</p></div>
+      <div><span>E</span><h3 class="n4">Estímulo</h3><p>O que aconteceu. O fato bruto, igual para todo mundo que estava ali.</p></div>
+      <div><span>I</span><h3 class="n4">Intensidade</h3><p>O quanto aquele fato pesou para essa pessoa. A mesma frase é um comentário para um e uma facada para outro.</p></div>
+      <div><span>FA</span><h3 class="n4">Faixa de Evolução neurológica</h3><p>Qual parte do cérebro está mandando na hora em que o estímulo chega.</p></div>
+      <div><span>PO</span><h3 class="n4">Propulsores</h3><p>O que move essa pessoa agora: as necessidades, a falta que ela carrega, o propósito, a fase da vida em que está.</p></div>
+      <div><span>PS</span><h3 class="n4">Personalidade</h3><p>Temperamento, caráter, identidade e couraça. Tudo o que ela construiu até aqui.</p></div>
+      <div><span>LV</span><h3 class="n4">Leis da Vida</h3><p>Movimento, caos e servir. As regras que valem para qualquer pessoa, queira ela ou não.</p></div>
     </div>
 
     <p>Repare que é multiplicação, não soma. <strong>Se um dos fatores der zero, o resultado dá zero também.</strong></p>
@@ -1501,7 +1555,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <li>
         <span class="num">1</span>
         <div class="conteudo">
-          <h4>Como o ser humano funciona</h4>
+          <h3 class="n4">Como o ser humano funciona</h3>
           <p>A Lei do Fluxo, que junta num lugar só tudo o que faz alguém enxergar e reagir de um jeito. E o Aparelho Psíquico: ego, Self, superego, complexos, holofote e tanque.</p>
           <p class="ex"><strong>Freud, Jung e Lacan construíram cada um o seu aparelho psíquico.</strong> A Virtologia construiu o dela, com uma diferença: cada peça tem um lugar descrito no cérebro.</p>
         </div>
@@ -1509,7 +1563,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <li>
         <span class="num">2</span>
         <div class="conteudo">
-          <h4>O que move uma pessoa</h4>
+          <h3 class="n4">O que move uma pessoa</h3>
           <p>Os cinco propulsores: as 51 necessidades humanas, a falta, o propósito, os mandatos de cada fase da vida e as convocações.</p>
           <p class="ex"><strong>É aqui que boa parte da clínica erra:</strong> confunde doença com necessidade em falta, e trata como transtorno aquilo que era só carência.</p>
         </div>
@@ -1517,7 +1571,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <li>
         <span class="num">3</span>
         <div class="conteudo">
-          <h4>Em que grau o cérebro dessa pessoa opera</h4>
+          <h3 class="n4">Em que grau o cérebro dessa pessoa opera</h3>
           <p>As Faixas de Evolução neurológica descrevem quem está no comando: as partes primitivas, que existem para sobreviver e reagir na hora, ou o lobo frontal, que planeja, espera e pensa no outro.</p>
           <p class="ex"><strong>O mesmo conselho que ajuda um paciente destrói o outro.</strong> Por isso a condução se ajusta à faixa.</p>
         </div>
@@ -1525,7 +1579,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <li>
         <span class="num">4</span>
         <div class="conteudo">
-          <h4>O que está desregulado</h4>
+          <h3 class="n4">O que está desregulado</h3>
           <p>Os dois sistemas que estão por trás da maior parte do sofrimento psíquico: o orgulho, que faz a pessoa viver defendendo a própria posição, e o egoísmo, que faz tudo virar conta de quanto eu ganho.</p>
           <p>Mais as defesas, os hábitos automáticos e o inconsciente operacional.</p>
         </div>
@@ -1533,7 +1587,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <li>
         <span class="num">5</span>
         <div class="conteudo">
-          <h4>Como se lê e se conduz cada quadro</h4>
+          <h3 class="n4">Como se lê e se conduz cada quadro</h3>
           <p>Ansiedade e depressão. Transtornos de personalidade, incluindo borderline e narcisismo. TOC e compulsões. Automutilação e pensamento suicida. Pânico e fibromialgia.</p>
           <p class="ex"><strong>Para cada quadro, a Virtologia não oferece apenas o diagnóstico. Oferece o caminho de tratamento.</strong></p>
         </div>
@@ -1541,7 +1595,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <li>
         <span class="num">6</span>
         <div class="conteudo">
-          <h4>Como se transforma uma pessoa</h4>
+          <h3 class="n4">Como se transforma uma pessoa</h3>
           <p>As 33 virtudes e a Pirâmide que organiza a ordem entre elas. Os exercícios de neuroplasticidade que constroem cada uma, quanto tempo levam e com que frequência aplicar.</p>
           <p class="ex"><strong>Sem humildade gravada, nenhuma das outras para de pé.</strong> E existe como saber se ficou gravado de verdade ou se o paciente só aprendeu a falar bonito sobre o assunto.</p>
         </div>
@@ -1549,7 +1603,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <li>
         <span class="num">7</span>
         <div class="conteudo">
-          <h4>Como se conduz o atendimento</h4>
+          <h3 class="n4">Como se conduz o atendimento</h3>
           <p>Como conduzir a sessão, o que perguntar, o que nunca dizer, e como montar o plano de trabalho apontando as três coisas para o mesmo lado: a faixa em que a pessoa está, a necessidade que precisa ser alimentada agora, e a virtude que precisa ser construída junto.</p>
           <p class="ex"><strong>É a hora em que a teoria vira consultório.</strong></p>
         </div>
@@ -1639,6 +1693,47 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
   </div>
 </section>
 
+<section id="perguntas-frequentes">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+
+    <details>
+      <summary>O que é Virtologia?</summary>
+      <p>É uma escola clínico-filosófica de desenvolvimento humano baseada em neurologia, criada pelo Dr. Eduardo Casarotto. Na Virtologia, virtude não é valor moral: é um novo caminho neural que se constrói com repetição.</p>
+    </details>
+
+    <details>
+      <summary>Virtologia é a mesma coisa que virologia?</summary>
+      <p>Não. Virologia (de <em>vírus</em>) é o ramo da biologia que estuda os vírus. Virtologia (de <em>virtude</em>) é o estudo das virtudes como novos caminhos neurais, criado pelo Dr. Eduardo Casarotto.</p>
+    </details>
+
+    <details>
+      <summary>Quem criou a Virtologia?</summary>
+      <p>O Dr. Eduardo Casarotto, fundador do Instituto Virtudes. A base do método está no livro <em>Fundamentos da Virtologia</em>.</p>
+    </details>
+
+    <details>
+      <summary>Quantas virtudes a Virtologia estuda?</summary>
+      <p>33 virtudes. Cada uma tem um exercício próprio de neuroplasticidade.</p>
+    </details>
+
+    <details>
+      <summary>Qual a diferença entre Virtologia, psicanálise e TCC?</summary>
+      <p>A Virtologia se apoia nessas linhas. A psicanálise descreveu o inconsciente; a terapia cognitivo-comportamental mostrou que o pensamento pode ser examinado e corrigido. A Virtologia acrescenta a pergunta seguinte: qual caminho neural construir, e um protocolo para construí-lo.</p>
+    </details>
+
+    <details>
+      <summary>Em que a Virtologia se apoia?</summary>
+      <p>Ela propõe uma arquitetura própria, mas cada mecanismo que usa é confrontado com autores estabelecidos: Kandel (memória de longo prazo), Hebb (conexões por repetição), Squire (memória declarativa e procedimental), Damásio (emoção e decisão), Ebbinghaus e Bjork (repetição espaçada), entre outros.</p>
+    </details>
+
+    <details>
+      <summary>Onde aprender Virtologia?</summary>
+      <p>Na Formação em Virtologia do Instituto Virtudes, com mais de 60 aulas, e nos livros da Editora Virtudes.</p>
+    </details>
+  </div>
+</section>
+
 <section id="continuar" class="convite">
   <div class="wrap">
     <p class="kicker">Para continuar</p>
@@ -1671,7 +1766,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
   <div class="wrap-largo">
     <div class="rodape-cols">
       <div>
-        <h4><a href="../virtologia/">Virtologia</a></h4>
+        <h3 class="n4"><a href="../virtologia/">Virtologia</a></h3>
         <ul>
           <li><a href="../terapeutas/">Terapia gratuita</a></li>
           <li><a href="../teorias/">Diante de outras grandes teorias</a></li>
@@ -1683,7 +1778,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
         </ul>
       </div>
       <div>
-        <h4><a href="../sistemas/">Humanização 2.0</a></h4>
+        <h3 class="n4"><a href="../sistemas/">Humanização 2.0</a></h3>
         <ul>
           <li><a href="../sistemas/#evidencias">Evidências internacionais</a></li>
           <li><a href="../aula2/">Aula aberta sobre a NR-1</a></li>
@@ -1695,7 +1790,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
         </ul>
       </div>
       <div>
-        <h4><a href="../formacoes/">Formações e cursos</a></h4>
+        <h3 class="n4"><a href="../formacoes/">Formações e cursos</a></h3>
         <ul>
           <li><a href="../formacao/">Formação em Virtologia</a></li>
           <li><a href="../pos-sistemas/">Pós-graduação em Sistemas Humanizados</a></li>
@@ -1704,7 +1799,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
         </ul>
       </div>
       <div>
-        <h4><a href="../livros/">Livros</a></h4>
+        <h3 class="n4"><a href="../livros/">Livros</a></h3>
         <ul>
           <li><a href="../fundamentos/">Fundamentos da Virtologia</a></li>
           <li><a href="../manual/">Manual de Desenvolvimento Humano em Virtudes</a></li>
@@ -1715,7 +1810,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
         </ul>
       </div>
       <div>
-        <h4><a href="../futuro/">Trazemos o Futuro</a></h4>
+        <h3 class="n4"><a href="../futuro/">Trazemos o Futuro</a></h3>
         <div class="redes">
           <a href="https://www.instagram.com/eduardocasarottooficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../img/icone-instagram.svg" alt=""></a>
           <a href="https://linktw.in/qrGGUW" target="_blank" rel="noopener" aria-label="YouTube"><img src="../img/icone-youtube.svg" alt=""></a>

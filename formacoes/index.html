@@ -2,6 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Meta Pixel e Google Tag carregam logo depois que a página abre (no primeiro movimento da pessoa ou em 3,5 s),
+   para não travar a abertura no celular. Nada se perde: os eventos esperam na fila e saem quando carregam. */
+(function(){var fila=[],ok=false,ev=["pointerdown","keydown","touchstart","mousemove","wheel"];
+function vai(e){if(ok||(e&&e.isTrusted===false))return;ok=true;ev.forEach(function(t){removeEventListener(t,vai,true)});removeEventListener("scroll",vai);fila.forEach(function(f){f()});}
+window.ivDepois=function(f){ok?f():fila.push(f)};
+ev.forEach(function(t){addEventListener(t,vai,{capture:true,passive:true})});
+addEventListener("scroll",vai,{passive:true});
+addEventListener("load",function(){setTimeout(vai,3500)});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Formações e cursos | Instituto Virtudes</title>
 <meta name="description" content="Formação em Virtologia, Pós-graduação em Sistemas Humanizados (também em curso livre) e os cursos de introdução que vêm com os livros. Todos os caminhos de estudo do Instituto Virtudes.">
@@ -81,7 +91,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
+ivDepois(function(){s.parentNode.insertBefore(t,s)})}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '386437925348155');
 fbq('track', 'PageView');
@@ -91,7 +101,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 /></noscript>
 <!-- Fim Meta Pixel -->
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N"></script>
+<script>ivDepois(function(){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N";document.head.appendChild(g)});</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -260,7 +270,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
         <div><strong>360h</strong>de carga horária</div>
         <div><strong>15</strong>módulos</div>
         <div><strong>Online</strong>aulas gravadas</div>
-        <div><strong>4 a 12</strong>meses, no seu ritmo</div>
+        <div><strong>12</strong>meses de duração</div>
       </div>
 
       <p><span class="tag tag-livre">Também em curso livre</span></p>
@@ -290,7 +300,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       </div>
       <div>
         <h4>Quero titulação, com ou sem graduação</h4>
-        <p>Com graduação completa: a pós-graduação, especialização lato sensu com certificado da FACEO - Faculdade Centro Oeste, credenciada pelo MEC. Sem graduação: a versão em curso livre, com o mesmo conteúdo, ou a Formação em Virtologia.</p>
+        <p>Com graduação completa: a pós-graduação, especialização lato sensu com certificado de instituição de ensino credenciada pelo MEC. Sem graduação: a versão em curso livre, com o mesmo conteúdo, ou a Formação em Virtologia.</p>
       </div>
     </div>
 
