@@ -158,6 +158,30 @@ window.AULAS_CONFIG = {
           capaAlt: "Capa da aula: Para Além de Maslow, a Matriz das 51 Necessidades Humanas na Clínica Terapêutica. Gratuita e ao vivo, 2 de dezembro, 19h.",
           grupoUrl: "https://chat.whatsapp.com/EsvtD5YU9XOGSMClks7e5B?mode=gi_t"
         },
+        {
+          id: "virtologia-20261211-1900",
+          inicio: "2026-12-11T19:00:00-03:00",
+          duracaoMinutos: 150,
+          titulo: "Você está tratando o self ou só uma persona?",
+          subtitulo: "E se, até hoje, você só tiver conhecido a máscara que seu paciente usa sem perceber? Aprenda a distinguir persona e self na escuta clínica.",
+          destaques: ["self", "persona"],
+          apresentacao: [
+            "Nesta aula aberta, o Dr. Eduardo Casarotto trata de uma dúvida que vale para terapeutas de qualquer linha: quando o paciente fala na sessão, quem está ali, a pessoa ou a máscara que ela aprendeu a usar sem perceber?",
+            "Tratar a persona é cuidar da imagem que o paciente montou para ser aceito. Mapear o self é chegar em quem ele é. Na aula, você aprende a distinguir persona e self na escuta clínica e a reconhecer quando o paciente está te mostrando um ou outro."
+          ],
+          temas: [
+            "O que é a persona: a imagem que o paciente montou para ser aceito.",
+            "O que é o self: quem o paciente é.",
+            "Como distinguir persona e self na escuta clínica.",
+            "Como reconhecer se o paciente está te mostrando um ou outro.",
+            "O que muda no tratamento quando você sabe a diferença."
+          ],
+          materiaisBonus: false,   /* esta aula não tem material bônus em PDF */
+          capa: "img/aulas/virtologia-2026-12-11-og.jpg",
+          foto: "img/aulas/virtologia-2026-12-11-foto.webp",   /* só o Eduardo (foto de chapéu), sem texto */
+          capaAlt: "Capa da aula: Você está tratando o self ou só uma persona? Gratuita e ao vivo, 11 de dezembro, 19h.",
+          grupoUrl: "https://chat.whatsapp.com/EsvtD5YU9XOGSMClks7e5B?mode=gi_t"
+        },
         /* PRÓXIMA AULA SEM DATA (lista de espera)
            Só aparece quando não há nenhuma aula com data pela frente. As páginas
            não mostram tema nem data: a pessoa se inscreve para "a próxima aula ao
