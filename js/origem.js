@@ -181,6 +181,19 @@
      dentro de aplicativos), os toques da visita atual ficam guardados na memória
      da página, para o canal não cair em "direto" */
   var toquesMemoria = null;
+  /* canal DESTA visita (aba/sessão), separado do histórico de 90 dias: é ele que
+     vai na mensagem do WhatsApp. Quem entra direto (link digitado, favorito)
+     fica "pelo site", mesmo que tenha passado por uma aula semanas antes. */
+  var CHAVE_VISITA = "iv_canal_visita", visitaMemoria = null;
+  function gravarVisita(c) {
+    visitaMemoria = c;
+    try { sessionStorage.setItem(CHAVE_VISITA, c); } catch (e) {}
+  }
+  function canalVisita() {
+    var c = null;
+    try { c = sessionStorage.getItem(CHAVE_VISITA); } catch (e) {}
+    return c || visitaMemoria || "direto";
+  }
   function lerToques() {
     try {
       var t = JSON.parse(localStorage.getItem(CHAVE_TOQUES) || "null");
@@ -202,6 +215,7 @@
       else if (/^\/aulas\/virtologia\//.test(path)) canal = "aula_ao_vivo";
     }
     var toque = canal ? { canal: canal, pagina: path.slice(0, 120), em: agora } : null;
+    if (canal) gravarVisita(canal);
     if (toque && q.get("utm_campaign")) toque.campanha = limpar(q.get("utm_campaign")).slice(0, 80);
     if (!t.primeiro) t.primeiro = toque || { canal: "direto", pagina: path.slice(0, 120), em: agora };
     if (toque) t.ultimo = toque;
@@ -219,7 +233,9 @@
 
   /* ---------- 4. WhatsApp com a origem na mensagem ----------
      Links <a data-wpp-origem> para o WhatsApp ganham, no fim da mensagem
-     já escrita, de onde a pessoa veio: "(Cheguei pela aula gravada)".
+     já escrita, por onde a pessoa chegou NESTA visita: "(Cheguei pela aula
+     gravada)". Sem canal nesta visita, sai "(Cheguei pelo site)". O histórico
+     de 90 dias continua indo para o Supabase (canal_origem) e para as medições.
      A equipe e a IA leem a origem na primeira mensagem da conversa.
      O clique também vai para o GA4 e o Pixel com o canal. */
   var FRASES = {
@@ -234,7 +250,7 @@
     return c;
   }
   function fraseCanal(c) {
-    c = c || canalAtual();
+    c = c || canalVisita();
     return FRASES[c] || ("pelo site (" + String(c).replace(/[_-]+/g, " ") + ")");
   }
   // Reescreve só o parâmetro text, com espaços como %20 (o resto do link fica igual).
@@ -270,5 +286,5 @@
   }, true);
 
   window.IVOrigem = { ler: ler, decorar: decorar, ehCheckout: ehCheckout, UTMS: UTMS.slice(), toques: toques,
-    resumoCanal: resumoCanal, canalAtual: canalAtual, fraseCanal: fraseCanal, comOrigem: comOrigem, medirWhats: medirWhats };
+    resumoCanal: resumoCanal, canalAtual: canalAtual, canalVisita: canalVisita, fraseCanal: fraseCanal, comOrigem: comOrigem, medirWhats: medirWhats };
 })();
