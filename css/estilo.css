@@ -594,3 +594,78 @@ body:not(.home) main > section:first-child:not(.sem-faixa) .lead{max-width:780px
   .rodape-cols{gap:30px 20px}
 }
 @media (prefers-reduced-motion:reduce){.btn,.btn-sec{transition:none}.btn:hover{transform:none}}
+
+/* ---------- CAIXAS AZUIS ----------
+   Caixa de texto solta (fora de outra caixa) fica no azul do logo do Instituto Virtudes, com a letra branca.
+   Caixas dentro de outra caixa continuam brancas (faixa colorida de fundo não conta como caixa). Ficam de fora as caixas com botão de compra ou inscrição,
+   as de cor com significado (bem, não, mal) e os desenhos. */
+:root{--azul-logo:#1569BC}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv){
+  background:var(--azul-logo);border-color:var(--azul-logo);color:#fff}
+.trilha > .principal:not(#iv):not(#iw),.cards3 > .marcado:not(#iv):not(#iw){background:#0D4B8C;border-color:#0D4B8C}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) *{color:#fff}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) a{text-decoration:underline;text-decoration-color:rgba(255,255,255,.6)}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) :is(li,dt,dd,p,div,hr){border-color:rgba(255,255,255,.35)}
+
+
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) .btn{background:#fff;color:var(--azul-logo);border-color:#fff;text-decoration:none}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) .btn:hover{background:#EAF2FB;color:var(--azul-logo)}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) .btn-sec{background:transparent;color:#fff;border-color:#fff;text-decoration:none}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) .btn-sec:hover{background:rgba(255,255,255,.12);color:#fff}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) :is(.tag,.pal-n){color:var(--azul-logo)}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) li:is([class],:not([class])):where(.blocos *){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) :is(.kicker,li)::before{background-color:#fff}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) .link-seta::after{color:#fff;border-color:#fff}
+:is(.grade-cards > .grade-caixa,.trilha > div,.contradiz > div,.camadas > div,.antes-depois > div,.duas.frentes > div,.caixas-azuis > div,
+  .cards2 > div,.cards3 > div,.cards4 > div,.inclui,.resumo > div,.itens > .itens-caixa,.pacote > div,
+  .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
+  .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
+  .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) .link-seta{text-decoration:none}
