@@ -2,7 +2,7 @@
    /aula1/ - LANDING DAS AULAS ABERTAS DE VIRTOLOGIA
    O cadastro (o mesmo formulário das aulas ao vivo, aulas/inscricao.js)
    mostra dois passos: 1) entrar no grupo das aulas ao vivo de Virtologia
-   e 2) acessar as aulas, na página /aulas/acesso/, onde as duas aulas
+   e 2) acessar as aulas, na página /aulas/acesso/, onde as 4 aulas
    ficam abertas. A inscrição vai para a aula ao vivo anunciada em
    aulas/config.js (hoje, "virtologia-proxima", sem tema e sem data).
 
@@ -59,7 +59,7 @@
     apontarCartoes();
     if (semCadastro) {
       var selo = document.querySelector(".lp-ok-selo"); if (selo) selo.hidden = true;
-      document.getElementById("lp-ok-tit").textContent = "As duas aulas estão abertas";
+      document.getElementById("lp-ok-tit").textContent = "As 4 aulas estão abertas";
     }
     if (agora) {
       if (IV) IV.evento("aulas_liberadas", { pagina: PAGINA, aula_id: sit ? sit.aula.id : "" });
@@ -108,7 +108,7 @@
       textos: {
         titulo1: "Seus dados de contato",
         texto1: "São três etapas curtas.",
-        antesBotao: "Ao clicar no botão abaixo, você recebe o acesso às duas aulas completas, mais de 3 horas de aulas, e o link do grupo das aulas ao vivo de Virtologia. É pelo grupo que avisamos as próximas aulas ao vivo e enviamos o link do Zoom.",
+        antesBotao: "Ao clicar no botão abaixo, você recebe o acesso às 4 aulas completas e o link do grupo das aulas ao vivo de Virtologia. É pelo grupo que avisamos as próximas aulas ao vivo e enviamos o link do Zoom.",
         botaoFinal: "Concluir e receber as aulas",
         statusOk: "Inscrição concluída. Siga os dois passos para entrar no grupo e assistir às aulas.",
         sucessoTitulo: "Cadastro concluído",
