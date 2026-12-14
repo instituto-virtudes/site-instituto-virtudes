@@ -270,6 +270,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
           <legend tabindex="-1">Quer saber da condição de dezembro da Formação em Virtologia?</legend>
           <label class="opcao"><input type="radio" name="formacao" value="sim"><span>Sim, quero que a equipe me chame no WhatsApp</span></label>
           <label class="opcao"><input type="radio" name="formacao" value="nao"><span>Agora não</span></label>
+          <label class="opcao"><input type="radio" name="formacao" value="aluno"><span>Já sou aluno(a) da Formação em Virtologia</span></label>
           <p class="erro" id="erro-formacao"></p>
         </fieldset>
 
@@ -383,7 +384,7 @@ document.addEventListener("click", function (e) {
 <script>
 /* Apostila: nome e WhatsApp primeiro, depois as perguntas, uma por vez; no fim o PDF é liberado. As respostas vão para o Supabase
    (função aula-avaliacao). Quem marca "Sim" na pergunta da Formação vira lead quente no CRM e o grupo
-   dos vendedores é avisado. Se o envio falhar, o PDF é liberado mesmo assim. */
+   dos vendedores é avisado. Quem marca "Já sou aluno(a)" não vira lead: só fica anotado no CRM. Se o envio falhar, o PDF é liberado mesmo assim. */
 (function () {
   var CFG = {
     aula: "persona-self-20261211",
@@ -535,6 +536,7 @@ document.addEventListener("click", function (e) {
 
     var nome = nomeLimpo();
     var querFormacao = valor("formacao") === "sim";
+    var jaAluno = valor("formacao") === "aluno";
     var naoAssistiu = valor("nota") === "nao_assistiu";
     var origem = {};
     try { origem = (window.IVOrigem && window.IVOrigem.ler) ? (window.IVOrigem.ler() || {}) : {}; } catch (x) {}
@@ -546,6 +548,7 @@ document.addEventListener("click", function (e) {
       assistiu: !naoAssistiu,
       interesse: valor("interesse"),
       quer_formacao: querFormacao,
+      ja_aluno: jaAluno,
       pagina: location.href.split("#")[0],
       origem: origem
     };
@@ -562,7 +565,7 @@ document.addEventListener("click", function (e) {
       terminou = true;
       try { localStorage.setItem(CFG.chave, JSON.stringify({ ok: true, nome: nome })); } catch (x) {}
       ficarNaAula = naoAssistiu;
-      try { if (window.gtag) gtag("event", "apostila_questionario", { aula: CFG.aula, nota: corpo.nota, interesse: corpo.interesse, quer_formacao: querFormacao }); } catch (x) {}
+      try { if (window.gtag) gtag("event", "apostila_questionario", { aula: CFG.aula, nota: corpo.nota, interesse: corpo.interesse, quer_formacao: querFormacao, ja_aluno: jaAluno }); } catch (x) {}
       try { if (window.fbq) fbq("trackCustom", "ApostilaAula", { content_name: "Apostila aula persona e self" }); } catch (x) {}
       if (querFormacao) { try { if (window.fbq) fbq("track", "Contact", { content_name: "Formacao_Dezembro_Questionario_Persona" }); } catch (x) {} }
       mostrarSucesso(nome, querFormacao, false, naoAssistiu);

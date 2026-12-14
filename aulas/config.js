@@ -78,6 +78,7 @@ window.AULAS_CONFIG = {
       fundo: "#0B2341",            /* azul da capa */
       paginaInscricao: "aulas/virtologia/",
       perguntaAluno: "Você já é aluno(a) da Formação em Virtologia?",
+      professor: "prof. Eduardo Casarotto",   /* como o nome aparece nas páginas desta trilha (sem isto: "Dr. Eduardo Casarotto") */
       aulaGravada: "aula1/",
       paraQuem: "Especialmente para psicólogos, terapeutas e profissionais que atendem pessoas, e para quem quer conhecer a proposta da Virtologia. A aula é aberta ao público e não exige formação na área.",
       bio: "Fundamentador da Escola Clínico-Filosófica Virtologia, pesquisador e professor. Forma terapeutas há 25 anos, coordena cursos de pós-graduação e é autor de mais de 20 livros, entre eles Fundamentos da Virtologia, com publicações científicas no Brazilian Journal of Health Review.",
@@ -187,20 +188,20 @@ window.AULAS_CONFIG = {
           inicio: "2026-12-17T19:00:00-03:00",
           duracaoMinutos: 150,
           titulo: "Os 4 Tipos de Cérebro",
-          subtitulo: "Do sistema límbico ao córtex pré-frontal: Entenda os 4 níveis que definem como seu paciente percebe a dor, reage ao mundo e responde ao tratamento.",
-          destaques: ["4 Tipos de Cérebro", "sistema límbico", "córtex pré-frontal"],
+          subtitulo: "Do sistema límbico ao córtex pré-frontal: entenda as novas descobertas sobre as 4 faixas neurológicas que definem como seu paciente percebe a dor, reage ao mundo e responde ao tratamento.",
+          destaques: ["4 Tipos de Cérebro", "sistema límbico", "córtex pré-frontal", "novas descobertas"],
           apresentacao: [
-            "A psicologia costuma tratar a mente como se todo mundo tivesse o mesmo cérebro. A Virtologia parte de outro lugar: cada cérebro está mais ou menos estruturado, e isso muda quem manda na pessoa. Nesta aula aberta, o Dr. Eduardo Casarotto apresenta os 4 níveis de comando do cérebro, como a Virtologia os lê nas Faixas de Evolução neurológica.",
-            "No primeiro nível, quem manda é o instinto: o tronco cerebral e o sistema límbico reagem antes de qualquer pensamento. No último, quem manda é o córtex pré-frontal, e aparece a pausa antes da reação. Entre os dois, estão a persona no comando e a disputa de quem já sabe o que deve fazer, mas ainda não faz.",
-            "A memória de uma dor é a mesma em todos os níveis. O que muda é o caminho para chegar nela: num cérebro mais primitivo, ela volta no automático, com defesa e reação; quando o pré-frontal comanda, ela passa pela consciência. É isso que explica por que a mesma técnica funciona com um paciente e não toca o outro."
+            "A psicologia costuma tratar a mente como se todo mundo tivesse o mesmo cérebro. A Virtologia parte de outro lugar: cada cérebro está mais ou menos estruturado, e isso muda quem manda na pessoa. Essa estrutura se constrói com exercícios de neuroplasticidade das virtudes. Nesta aula aberta, o prof. Eduardo Casarotto apresenta as 4 faixas neurológicas que definem quem está no comando do cérebro, como a Virtologia as lê nas Faixas de Evolução.",
+            "Na primeira faixa, quem manda é o instinto: o tronco cerebral e o sistema límbico reagem antes de qualquer pensamento. Na última, quem manda é o córtex pré-frontal, e aparece a pausa antes da reação. Entre as duas, estão a persona no comando e a disputa de quem já sabe o que deve fazer, mas ainda não faz.",
+            "A memória de uma dor é a mesma em todas as faixas. O que muda é o caminho para chegar nela: num cérebro mais primitivo, ela volta no automático, com defesa e reação; quando o pré-frontal comanda, ela passa pela consciência. É isso que explica por que a mesma técnica funciona com um paciente e não toca o outro."
           ],
           temas: [
             "Por que não existe um cérebro só.",
-            "Os 4 níveis: o instinto no comando, a persona no comando, a disputa entre a persona e o EU, e o córtex pré-frontal no comando.",
-            "Como cada nível percebe a dor, reage ao mundo e responde ao tratamento.",
-            "Por que o mesmo paciente pode estar num nível em um assunto e em outro nível em outro assunto.",
-            "Como ajustar a linguagem e o exercício ao nível em que o paciente está.",
-            "O que faz o paciente subir de nível, e o que o faz descer."
+            "As 4 faixas neurológicas: o instinto no comando, a persona no comando, a disputa entre a persona e o EU, e o córtex pré-frontal no comando.",
+            "Como o paciente percebe a dor, reage ao mundo e responde ao tratamento em cada faixa.",
+            "Por que o mesmo paciente pode estar numa faixa em um assunto e em outra faixa em outro assunto.",
+            "Como ajustar a linguagem e o exercício à faixa em que o paciente está.",
+            "O que faz o paciente subir de faixa, e o que o faz descer."
           ],
           materiaisBonus: false,   /* esta aula não tem material bônus em PDF */
           capa: "img/aulas/virtologia-2026-12-17-og.jpg",

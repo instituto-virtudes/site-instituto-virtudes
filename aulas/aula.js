@@ -18,6 +18,9 @@
   var encerrada = sit.estado === "encerrada", acontecendo = sit.estado === "acontecendo";
   var foto = IV.url(A.foto || A.capa);
   var CTA = "Quero participar da aula ao vivo";
+  /* nome do professor: cada trilha pode definir "professor" em aulas/config.js */
+  var PROF = T.professor || "Dr. Eduardo Casarotto";
+  var PROF_M = PROF.charAt(0).toUpperCase() + PROF.slice(1);   /* no começo de frase ou título */
   /* destaca em cor os trechos de A.destaques (opcional) no título e no subtítulo */
   function destacar(t) {
     var h = esc(t);
@@ -56,8 +59,8 @@
             : '<a class="ev-cta" href="#inscricao" data-ir-form id="cta-topo">' + CTA + '</a>' +
               '<p class="ev-perg">' + ico.perg + '<span>Participe ao vivo e faça suas perguntas diretamente ao Eduardo.</span></p>') +
         '</div>' +
-        '<figure class="ev-foto"><img src="' + esc(foto) + '" alt="Dr. Eduardo Casarotto" width="587" height="715" fetchpriority="high">' +
-          '<figcaption>Com <strong>Dr. Eduardo Casarotto</strong></figcaption></figure>' +
+        '<figure class="ev-foto"><img src="' + esc(foto) + '" alt="' + esc(PROF_M) + '" width="587" height="715" fetchpriority="high">' +
+          '<figcaption>' + (T.professor ? "Com o " : "Com ") + '<strong>' + esc(PROF) + '</strong></figcaption></figure>' +
       '</div>' +
     '</section>';
 
@@ -67,10 +70,10 @@
       '<ul class="ev-ben' + (A.materiaisBonus === false ? " tres" : "") + '">' +
         '<li>' + ico.vivo + '<div><strong>Aula ao vivo pelo Zoom</strong><span>' + esc(D.semanaCurta) + ", " + esc(D.dia) + ", às " + D.hora + ". Duração de " + D.duracao + '.</span></div></li>' +
         '<li>' + ico.perg + '<div><strong>Perguntas ao vivo</strong><span>Durante a aula, você pode enviar suas perguntas diretamente ao Eduardo.</span></div></li>' +
-        '<li>' + ico.replay + '<div><strong>Replay por 7 dias</strong><span>Se não puder acompanhar tudo ao vivo, a gravação fica disponível por uma semana.</span></div></li>' +
+        '<li>' + ico.replay + '<div><strong>Replay por 7 dias</strong><span>Se não puder acompanhar tudo ao vivo, enviamos o link da gravação no grupo da aula. Ela fica disponível por uma semana.</span></div></li>' +
         (A.materiaisBonus === false ? "" : '<li>' + ico.pdf + '<div><strong>Materiais bônus em PDF</strong><span>Enviados no grupo da aula.</span></div></li>') +
       '</ul>' +
-      '<p class="ev-acesso"><strong>Como você recebe o acesso:</strong> ao concluir a inscrição, você segue para o grupo da aula no WhatsApp. O link do Zoom é enviado lá no dia da aula.</p>' +
+      '<p class="ev-acesso"><strong>Como você recebe o acesso:</strong> ao concluir a inscrição, você segue para o grupo da aula no WhatsApp. O link do Zoom é enviado lá no dia da aula, e o link da gravação, depois da aula.</p>' +
     '</div></section>';
 
   /* conteúdo opcional da própria página, mostrado no fim: <template id="aula-extra"> */
@@ -88,8 +91,8 @@
 
   var professor =
     '<section class="ev-prof-sec"><div class="wrap ev-prof-grade">' +
-      '<img src="' + esc(IV.url("img/eduardo-palestra.webp")) + '" alt="Dr. Eduardo Casarotto em palestra." width="853" height="1067" loading="lazy">' +
-      '<div><p class="kicker">Quem conduz a aula</p><h2>Dr. Eduardo Casarotto</h2><p>' + esc(T.bio) + '</p></div>' +
+      '<img src="' + esc(IV.url("img/eduardo-palestra.webp")) + '" alt="' + esc(PROF_M) + ' em palestra." width="853" height="1067" loading="lazy">' +
+      '<div><p class="kicker">Quem conduz a aula</p><h2>' + esc(PROF_M) + '</h2><p>' + esc(T.bio) + '</p></div>' +
     '</div></section>';
 
   var faq = [
@@ -97,7 +100,7 @@
     ["Quando e onde acontece?", esc(D.semana) + ", " + esc(D.dia) + " de " + D.ano + ", às " + D.hora + ", horário de Brasília, pelo Zoom. O link é enviado no grupo da aula no dia."],
     ["Quanto tempo dura?", "A duração prevista é de " + D.duracao + "."],
     ["Vou poder fazer perguntas?", "Sim. Durante a aula ao vivo, você pode enviar suas perguntas diretamente ao Eduardo."],
-    ["Se eu não conseguir acompanhar ao vivo, haverá replay?", "Sim. O replay ficará disponível por uma semana."],
+    ["Se eu não conseguir acompanhar ao vivo, haverá replay?", "Sim. Enviamos o link da gravação no grupo da aula, e o replay fica disponível por uma semana."],
 
     A.materiaisBonus === false ? null : ["Como recebo os materiais?", "Os materiais bônus em PDF serão enviados no grupo da aula."],
     ["Preciso ter formação na área para participar?", "Não. A aula é aberta ao público e não exige matrícula em uma formação do Instituto."],

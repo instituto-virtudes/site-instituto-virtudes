@@ -166,7 +166,7 @@
           '<div class="grupo-op" role="radiogroup" aria-labelledby="q-mom"><p class="pergunta" id="q-mom">' + PERGUNTA_MOMENTO + '</p><div id="ops-momento" data-tipo="geral">' + radios("momento", CFG.opcoes.momento) + '</div><p class="erro" id="erro-momento"></p></div>' +
           '<label class="consent"><input type="checkbox" name="aceite_ofertas" id="f-ofertas"><span>Quero receber também convites para próximas aulas gratuitas e formações do Instituto Virtudes. (Opcional)</span></label>' +
           '<p class="uso-dados">Usaremos seus dados para a sua inscrição e para os avisos desta aula, conforme a <a href="' + esc(privacidade) + '" target="_blank" rel="noopener">Política de Privacidade</a>.</p>' +
-          '<p class="antes-btn">' + esc(tx("antesBotao", "Ao clicar no botão abaixo, você será redirecionado para o grupo onde enviaremos o link do Zoom no dia da aula" + (bonus ? " e os materiais bônus em PDF" : "") + ".")) + '</p>' +
+          '<p class="antes-btn">' + esc(tx("antesBotao", "Ao clicar no botão abaixo, você será redirecionado para o grupo onde enviaremos o link do Zoom no dia da aula" + (bonus ? ", o link da gravação depois da aula e os materiais bônus em PDF" : " e o link da gravação depois da aula") + ".")) + '</p>' +
           '<p class="erro erro-envio" id="erro-envio" role="alert"></p>' +
           '<div class="acoes-form"><button type="button" class="btn-sec" data-voltar>Voltar</button><button type="submit" class="btn btn-final" id="btn-final">' + esc(tx("botaoFinal", "Finalizar inscrição e seguir para grupo da aula")) + '</button></div>' +
         '</fieldset>' +
@@ -174,7 +174,7 @@
       '</form>' +
       '<div class="sucesso" id="sucesso" hidden tabindex="-1"><h3>' + esc(tx("sucessoTitulo", "Inscrição concluída")) + '</h3>' +
         '<p>' + esc(tx("sucessoTexto", (novaAba ? "O grupo da aula foi aberto em outra aba. Se não abriu, toque no botão abaixo." : "Se o grupo não abriu sozinho, toque no botão abaixo.") +
-        " É por lá que enviaremos o link do Zoom no dia da aula" + (bonus ? " e os materiais bônus em PDF" : "") + ".")) + '</p>' +
+        " É por lá que enviaremos o link do Zoom no dia da aula" + (bonus ? ", o link da gravação depois da aula e os materiais bônus em PDF" : " e o link da gravação depois da aula") + ".")) + '</p>' +
         '<p><a class="btn" id="link-grupo" href="#"' + (novaAba ? ' target="_blank" rel="noopener"' : "") + '>' + esc(tx("botaoGrupo", "Abrir grupo da aula")) + '</a></p></div>';
 
     var form = $("#form-aula", box);

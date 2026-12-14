@@ -40,7 +40,7 @@
           '<button type="button" class="cv-btn" aria-expanded="false">Quero participar da aula ao vivo</button>' +
           (semData ? '' : '<p class="cv-apoio">Replay por 7 dias' + (A.materiaisBonus === false ? '' : ' e materiais bônus em PDF') + '.</p>') +
         '</div>' +
-        '<figure class="cv-foto"><img src="' + esc(foto) + '" alt="Dr. Eduardo Casarotto" width="587" height="715" loading="lazy"></figure>' +
+        '<figure class="cv-foto"><img src="' + esc(foto) + '" alt="' + esc(T.professor ? T.professor.charAt(0).toUpperCase() + T.professor.slice(1) : "Dr. Eduardo Casarotto") + '" width="587" height="715" loading="lazy"></figure>' +
       '</div>' +
       '<div class="cv-form" hidden></div>';
 
