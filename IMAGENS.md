@@ -27,7 +27,9 @@ img/
   + 5 fotos institucionais com nome longo, usadas na galeria da Pós-graduação
 
 img/livros/                   capas
-  fundamentos-da-virtologia.png
+  fundamentos-da-virtologia.png (2ª edição, fora do site)
+  fundamentos-da-virtologia-3a-edicao-3d.webp (3ª edição, capa 3D)
+  manejos-tecnicas-supervisao-3d.webp (capa 3D)
   manual-desenvolvimento-humano.png
   guia-das-virtudes.png
   teimosia-de-viver.png

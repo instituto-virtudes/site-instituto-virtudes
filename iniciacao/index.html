@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manejos, Técnicas e Supervisão + curso bônus | Eduardo Casarotto</title>
+<meta name="description" content="O livro Manejos, Técnicas e Supervisão, físico ou digital, com o curso Iniciação à Virtologia Clínica de bônus: aulas em vídeo com Eduardo Casarotto.">
+<link rel="canonical" href="https://institutovirtudes.com.br/iniciacao/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Instituto Virtudes">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://institutovirtudes.com.br/iniciacao/">
+<meta property="og:title" content="Manejos, Técnicas e Supervisão + curso bônus">
+<meta property="og:description" content="O livro Manejos, Técnicas e Supervisão, físico ou digital, com o curso Iniciação à Virtologia Clínica de bônus: aulas em vídeo com Eduardo Casarotto.">
+<meta property="og:image" content="https://institutovirtudes.com.br/img/og-padrao.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../css/estilo.css">
+<link rel="stylesheet" href="../css/depoimentos-carrossel.css">
+<style>
+.ficha{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--borda);border-radius:var(--raio-card);
+  margin:32px 0 24px;overflow:hidden}
+.ficha div{flex:1 1 150px;padding:18px 20px;border-right:1px solid var(--borda)}
+.ficha div:last-child{border-right:0}
+.ficha dt{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--apoio);margin-bottom:6px}
+.ficha dd{font-family:var(--fonte);font-size:19px;font-weight:600;margin:0;line-height:1.3}
+
+.precos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0}
+.precos > div{border:1px solid var(--borda);border-radius:var(--raio-card);padding:26px 24px}
+.precos .rot{font-family:var(--fonte);font-size:12px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--apoio);margin:0 0 10px}
+.precos .valor{font-family:var(--fonte);font-size:34px;font-weight:700;
+  color:var(--texto);margin:0 0 4px;line-height:1}
+.precos .obs{font-size:14px;color:var(--apoio);margin:0 0 18px}
+.precos .btn{margin:0;width:100%;text-align:center}
+
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0}
+.duas > div{background:var(--claro);border:1px solid var(--borda);border-radius:var(--raio-card);padding:26px 24px}
+.duas h3{font-size:20px;color:var(--azul);margin-bottom:12px;line-height:1.3}
+.duas p{font-size:15.5px;line-height:1.6;margin-bottom:14px}
+.duas p:last-child{margin-bottom:0}
+
+.sumario{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0}
+.sumario > div{border-top:2px solid var(--azul);padding-top:14px}
+.sumario h4{font-size:16px;color:var(--azul);margin-bottom:8px}
+.sumario p{font-size:14.5px;line-height:1.65;margin:0;color:var(--texto)}
+
+.hero-livro{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center;margin:8px 0 16px;background:transparent}
+.capa{margin:0}
+.capa img{width:100%;height:auto;display:block;background:transparent;border:0;border-radius:0}
+.hero-txt .kicker{margin-bottom:8px}
+.hero-txt h1{margin-bottom:14px}
+.hero-txt .lead{margin-bottom:0}
+.hero-txt .ficha{margin:26px 0 0}
+
+.inclui{border:1px solid var(--borda);border-radius:var(--raio-card);padding:26px 24px;margin:28px 0}
+.inclui-rot{font-family:var(--fonte);font-size:12px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--azul);margin:0 0 18px}
+.inclui > div{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.inclui h4{font-size:17px;margin-bottom:8px;line-height:1.3}
+.inclui p{font-size:14.5px;line-height:1.6;margin:0;color:var(--apoio)}
+
+.capitulos{margin:32px 0}
+.capitulos > div{padding:18px 0;border-bottom:1px solid var(--claro)}
+.capitulos > div:first-child{border-top:1px solid var(--claro)}
+.capitulos .cap-n{font-family:var(--fonte);font-size:12px;font-weight:600;
+  color:var(--apoio);display:inline-block;min-width:26px}
+.capitulos h4{display:inline;font-family:var(--fonte);font-size:18px;font-weight:600;
+  color:var(--azul);line-height:1.35}
+.capitulos p{font-size:15px;line-height:1.6;margin:6px 0 0 26px;color:var(--texto)}
+.ab-blocos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0}
+.ab-blocos .ab-bloco{background:var(--claro);border:1px solid var(--borda);border-radius:var(--raio-card);padding:22px 22px 18px}
+.ab-blocos .ab-rot{font-family:var(--fonte);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio);margin:0 0 4px}
+.ab-blocos h3{font-size:18px;color:var(--azul);margin:0 0 10px;line-height:1.3}
+.ab-blocos ol{margin:0;padding-left:26px}
+.ab-blocos li{font-size:15px;line-height:1.5;margin:0 0 6px}
+
+.objecao{border-left:3px solid var(--azul);padding:4px 0 4px 22px;margin:34px 0}
+.objecao h3{font-family:var(--fonte);font-size:20px;font-weight:600;color:var(--azul);margin-bottom:12px}
+.objecao p{font-size:16px;margin-bottom:14px}
+.objecao p:last-child{margin-bottom:0}
+
+@media (max-width:640px){
+  .ficha div{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--borda);padding:14px 18px}
+  .ficha div:last-child{border-bottom:0}
+  .precos,.duas,.sumario,.ab-blocos{grid-template-columns:1fr;gap:14px}
+  .inclui > div{grid-template-columns:1fr;gap:18px}
+  .inclui{padding:22px 20px}
+  .hero-livro{grid-template-columns:1fr;gap:22px;text-align:center}
+  .capa{max-width:180px;margin:0 auto}
+  .hero-txt{text-align:left}
+  .capitulos h4{font-size:17px}
+  .capitulos p{font-size:14.5px;margin-left:0}
+  .precos > div,.duas > div{padding:22px 20px}
+  .objecao{padding-left:16px}.objecao h3{font-size:18px}
+}
+.capas{display:flex;gap:0;align-items:flex-end}
+.capas img{width:50%;height:auto;display:block}
+.capas img + img{margin-left:-12%}
+.livro-box{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;border:1px solid var(--borda);border-radius:var(--raio-card);padding:24px;margin:24px 0}
+.livro-box img{width:100%;height:auto;display:block}
+.livro-box h3{font-size:21px;color:var(--azul);margin:0 0 4px}
+.livro-box .sub{font-size:14px;color:var(--apoio);margin:0 0 12px}
+.livro-box p{font-size:15.5px;line-height:1.6;margin:0 0 10px}
+@media (max-width:640px){.livro-box{grid-template-columns:1fr;gap:16px;padding:20px}.livro-box img{max-width:160px;margin:0 auto}
+  .capas{max-width:300px;margin:0 auto}}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '386437925348155');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {content_name: 'Iniciacao Virtologia Clinica', content_category: 'livro'});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
+/></noscript>
+<!-- Fim Meta Pixel -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3XCMQHKG5N');
+</script>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-int">
+    <a href="../" class="marca"><img src="../img/logo-instituto-virtudes.png" alt="Instituto Virtudes - Humanização e Virtologia" width="439" height="120"></a>
+    <div class="topo-lado"><span class="grupo-nota">Instituto Virtudes · Grupo Virtudes</span><a class="btn-topo" href="../contato/">Fale conosco</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu">Menu <span aria-hidden="true">&#8801;</span></button>
+    <nav>
+      <ul class="menu" id="menu">
+        <li class="tem-sub">
+          <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Virtologia <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
+          <ul class="submenu">
+            <li><a href="../virtologia/">O que é a Virtologia</a></li>
+            <li><a href="../formacao/">Formação em Virtologia</a></li>
+            <li><a href="../teorias/">Diante de outras grandes teorias</a></li>
+            <li><a href="../depoimentos/">Depoimentos</a></li>
+            <li><a href="../aula1/">Aula aberta</a></li>
+            <li><a href="../aulas/virtologia/">Aula ao vivo gratuita</a></li>
+          </ul>
+        </li>
+        <li class="tem-sub">
+          <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Humanização 2.0 <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
+          <ul class="submenu">
+            <li><a href="../sistemas/">Entenda a transformação</a></li>
+            <li><a href="../sistemas/#evidencias">Evidências internacionais</a></li>
+            <li><a href="../pos-sistemas/">Pós-graduação em Sistemas Humanizados</a></li>
+            <li><a href="../sistemas-humanizados/">O livro Sistemas Humanizados</a></li>
+            <li><a href="../aula2/">Aula aberta sobre a NR-1</a></li>
+            <li><a href="../aularh/">Aula aberta para RH</a></li>
+            <li><a href="../aulas/humanizacao/">Aula ao vivo gratuita</a></li>
+            <li><a href="../ondas/">As Três Ondas do Trabalho</a></li>
+          </ul>
+        </li>
+        <li class="tem-sub">
+          <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Formações e cursos <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
+          <ul class="submenu">
+            <li><a href="../formacao/">Formação em Virtologia</a></li>
+            <li><a href="../pos-sistemas/">Pós-graduação em Sistemas Humanizados</a></li>
+            <li><a href="../formacoes/#intro-virtologia">Curso de Introdução à Virtologia</a></li>
+            <li><a href="../formacoes/#intro-sistemas">Curso de Introdução aos Sistemas Humanizados</a></li>
+            <li><a href="../formacoes/">Todas as formações e cursos</a></li>
+          </ul>
+        </li>
+        <li class="tem-sub">
+          <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Livros <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
+          <ul class="submenu">
+            <li><a href="../14-obras/">Coleção Especial · 14 obras</a></li>
+            <li><a href="../fundamentos/">Fundamentos da Virtologia</a></li>
+            <li><a href="../manual/">Manual de Desenvolvimento Humano em Virtudes</a></li>
+            <li><a href="../sistemas-humanizados/">Sistemas Humanizados · Humanização 2.0</a></li>
+            <li><a href="../guia/">Guia das Virtudes</a></li>
+            <li><a href="../teimosia/">Teimosia de Viver</a></li>
+            <li><a href="../envelheci/">Envelheci, e Daí?</a></li>
+            <li><a href="../livros/">Todos os livros</a></li>
+          </ul>
+        </li>
+        <li><a href="../palestras/">Palestras</a></li>
+        <li><a href="../futuro/">Trazemos o Futuro</a></li>
+        <li><a href="../inteiras/" target="_blank" rel="noopener">Inteiras</a></li>
+        <li><a href="https://humanizacao.com" target="_blank" rel="noopener">Nossa ONG</a></li>
+        <li><a href="../contato/">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="wrap">
+    <div class="hero-livro">
+      <figure class="capa"><img src="../img/livros/manejos-tecnicas-supervisao-3d.webp" alt="Capa do livro Manejos, Técnicas e Supervisão." width="623" height="1080"></figure>
+
+      <div class="hero-txt">
+        <p class="kicker">Livro + curso bônus · Eduardo Casarotto</p>
+        <h1>Manejos, Técnicas e Supervisão</h1>
+        <p class="lead">Os manejos práticos da Virtologia em 752 páginas, <strong>com o curso Iniciação à Virtologia Clínica de bônus</strong>: aulas em vídeo com Eduardo Casarotto para começar a aplicar.</p>
+
+        <div class="ficha">
+          <div><dt>Livro</dt><dd>752 páginas</dd></div>
+          <div><dt>Bônus</dt><dd>Curso em vídeo</dd></div>
+          <div><dt>Formatos</dt><dd>Físico (pré-venda) e digital</dd></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inclui">
+      <p class="inclui-rot">Você recebe</p>
+      <div>
+        <div>
+          <h4>O livro Manejos, Técnicas e Supervisão</h4>
+          <p>Todos os manejos práticos da Virtologia: como investigar, conduzir o atendimento, aplicar cada técnica e como funciona a supervisão.</p>
+        </div>
+        <div>
+          <h4>Bônus: o curso Iniciação à Virtologia Clínica</h4>
+          <p>Aulas em vídeo em que Eduardo Casarotto mostra o que é a Virtologia, como personalidade e necessidades moldam as reações, como praticar as oito virtudes da base com exercícios de neuroplasticidade e os primeiros manejos com outra pessoa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="precos">
+      <div>
+        <p class="rot">Livro físico + curso bônus</p>
+        <p class="valor">R$ 397</p>
+        <p class="obs">frete incluso · pré-venda, envio em janeiro</p>
+        <a class="btn" href="https://payfast.greenn.com.br/214447/offer/rMjW4Q" target="_blank" rel="noopener" data-oferta="man-fisico">Garantir com o livro físico</a>
+      </div>
+      <div>
+        <p class="rot">Livro digital + curso bônus</p>
+        <p class="valor">R$ 197</p>
+        <p class="obs">acesso assim que o pagamento é confirmado</p>
+        <a class="btn" href="https://payfast.greenn.com.br/214448/offer/yiSVWP" target="_blank" rel="noopener" data-oferta="man-pdf">Garantir com o livro digital</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aulas">
+  <div class="wrap">
+    <h2>O bônus: as aulas do curso Iniciação à Virtologia Clínica</h2>
+
+    <p>O curso bônus vai do que é a Virtologia ao primeiro atendimento: <strong>entender como a pessoa funciona, praticar as oito virtudes da base e conduzir os primeiros manejos</strong>, com relatos de quem já aplica.</p>
+
+    <div class="ab-blocos">
+      <div class="ab-bloco"><p class="ab-rot">Bloco 1</p><h3>Conhecer a Virtologia e entender a aplicação</h3><ol start="1">
+        <li>O que é Virtologia e o que ela trabalha</li>
+        <li>Como personalidade e necessidades influenciam nossas reações</li>
+        <li>Bem vivido, mal vivido e não vivido na construção da personalidade</li>
+        <li>Faixas de evolução e a diferença entre saber e conseguir fazer</li>
+        <li>Investigar, ensinar e treinar no trabalho do virtólogo</li>
+        <li>Por que começar pelas oito virtudes da base</li>
+        <li>Um caso na prática: por que alguém não consegue se divertir</li>
+        <li>Da necessidade ao plano: o que fazer nesta semana</li>
+        <li>O que muda quando uma necessidade não pode ser atendida</li>
+      </ol></div>
+      <div class="ab-bloco"><p class="ab-rot">Bloco 2</p><h3>Praticar as oito virtudes da base</h3><ol start="10">
+        <li>Como praticar uma virtude</li>
+        <li>Como demonstrar e conferir a prática dos exercícios</li>
+        <li>Humildade: aprender, reconhecer erros e lidar com a avaliação dos outros</li>
+        <li>Abnegação: considerar o outro sem abandonar a si mesmo</li>
+        <li>Aceitação: reconhecer a realidade e agir sobre o que pode mudar</li>
+        <li>Perdão: a relação com o erro, a mágoa e o passado</li>
+        <li>Estado de Certeza: lidar com a incerteza e com a necessidade de controle</li>
+        <li>Individuação: expressar quem você é</li>
+        <li>Responsabilidade: assumir a condução da própria vida</li>
+        <li>Perseverança: continuar, aprender e ajustar a direção</li>
+      </ol></div>
+      <div class="ab-bloco"><p class="ab-rot">Bloco 3</p><h3>Manejos iniciais</h3><ol start="20">
+        <li>Como explicar para que a outra pessoa compreenda e participe</li>
+        <li>Credibilidade e conexão na relação de trabalho</li>
+        <li>Técnica da Permissão: criar espaço para a pessoa falar</li>
+      </ol></div>
+      <div class="ab-bloco"><p class="ab-rot">Bloco 4</p><h3>Relatos de aplicação</h3><ol start="23">
+        <li>Mudanças na vida real: relatos de aplicação</li>
+      </ol></div>
+    </div>
+
+    <p class="destaque">Ler explica. Os exercícios são o que constrói.</p>
+
+    <p>A Virtologia parte de um ponto que a neurociência já estabeleceu: <strong>conhecer não é a mesma coisa que aprender.</strong> O que a pessoa entende fica numa memória curta. O que muda o comportamento é o que vira memória de longo prazo, e isso só acontece com repetição. Por isso a virtude é treinada com exercícios de neuroplasticidade, e o curso mostra como praticar e conferir cada um.</p>
+  </div>
+</section>
+
+<section id="livros">
+  <div class="wrap">
+    <h2>O livro</h2>
+    <div class="livro-box">
+      <img src="../img/livros/manejos-tecnicas-supervisao-3d.webp" alt="Capa do livro Manejos, Técnicas e Supervisão." width="623" height="1080" loading="lazy">
+      <div>
+        <h3>Manejos, Técnicas e Supervisão</h3>
+        <p class="sub">na Prática da Virtologia · 752 páginas</p>
+        <p>O livro que acompanha o trabalho do virtólogo da organização do consultório à condução da sessão. Em sete partes, reúne manejos, técnicas, protocolos e casos discutidos em supervisão: vínculo, investigação, diagnóstico, ensinamento, prescrição de virtudes e necessidades humanas, o trabalho com família, crise e resistência, e os limites da atuação profissional.</p>
+        <p>A supervisão ocupa o centro do livro: os formatos, a preparação do supervisor, a avaliação de desempenho e o acompanhamento do terapeuta. Traz também a atuação na escola, na empresa e no presídio, com tabelas, glossário e índice remissivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="depoimentos">
+  <div class="wrap">
+    <p class="kicker">Depoimentos</p>
+    <h2>Relatos de quem aplica a Virtologia</h2>
+    <p>Profissionais e alunos contam o que mudou nos atendimentos e na própria vida.</p>
+    <div class="dc" data-depoimentos></div>
+  </div>
+</section>
+
+<section id="para-quem">
+  <div class="wrap">
+    <h2>Para quem é</h2>
+
+    <div class="duas">
+      <div>
+        <h3>Para quem atende</h3>
+        <p>Psicólogos, psicanalistas, terapeutas de outras linhas e profissionais de desenvolvimento humano que querem começar a aplicar a Virtologia.</p>
+      </div>
+      <div>
+        <h3>Para quem quer aplicar em si mesmo</h3>
+        <p>Não é preciso ser da área. As aulas são em linguagem simples, e os exercícios de neuroplasticidade das virtudes podem ser praticados na própria vida.</p>
+      </div>
+    </div>
+
+    <div class="objecao">
+      <h3>Qual é a diferença para a Formação em Virtologia?</h3>
+      <p>O curso bônus é o começo: <strong>a base da Virtologia, as oito virtudes da base e os primeiros manejos</strong>.</p>
+      <p>A Formação desenvolve o método inteiro, do fundamento à técnica, com tira-dúvidas por escrito abaixo de cada aula e Encontros Fechados ao vivo com Eduardo Casarotto. <a href="../formacao/">Conhecer a Formação</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap">
+    <h2>O que costumam perguntar</h2>
+
+    <details>
+      <summary>Quando chega o livro físico?</summary>
+      <p>O livro físico está em pré-venda, com envio em janeiro. O frete já está incluso no valor. O curso bônus é liberado assim que o pagamento é confirmado, e você pode começar pelas aulas enquanto o livro não chega.</p>
+    </details>
+
+    <details>
+      <summary>Quando recebo o acesso?</summary>
+      <p>Assim que o pagamento é confirmado. No PIX e no cartão, a confirmação é na hora. No boleto, leva até 3 dias úteis.</p>
+    </details>
+
+    <details>
+      <summary>Qual a diferença entre a versão física e a digital?</summary>
+      <p>Só o formato do livro. O curso bônus, com as aulas, é o mesmo nas duas.</p>
+    </details>
+
+    <details>
+      <summary>Preciso ser da área da saúde?</summary>
+      <p>Não. As aulas são em linguagem simples, e cada conceito próprio da Virtologia é explicado quando aparece.</p>
+    </details>
+
+    <details>
+      <summary>A Virtologia substitui tratamento?</summary>
+      <p>Não. Nos quadros com determinação biológica, a Virtologia soma-se ao tratamento médico e não fica no lugar dele. Se você está em sofrimento, procure ajuda profissional.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="precos">
+      <div>
+        <p class="rot">Livro físico + curso bônus</p>
+        <p class="valor">R$ 397</p>
+        <p class="obs">frete incluso · pré-venda, envio em janeiro</p>
+        <a class="btn" href="https://payfast.greenn.com.br/214447/offer/rMjW4Q" target="_blank" rel="noopener" data-oferta="man-fisico">Garantir com o livro físico</a>
+      </div>
+      <div>
+        <p class="rot">Livro digital + curso bônus</p>
+        <p class="valor">R$ 197</p>
+        <p class="obs">acesso assim que o pagamento é confirmado</p>
+        <a class="btn" href="https://payfast.greenn.com.br/214448/offer/yiSVWP" target="_blank" rel="noopener" data-oferta="man-pdf">Garantir com o livro digital</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap-largo">
+    <div class="rodape-cols">
+      <div>
+        <h4><a href="../virtologia/">Virtologia</a></h4>
+        <ul>
+          <li><a href="../teorias/">Diante de outras grandes teorias</a></li>
+          <li><a href="../depoimentos/">Depoimentos</a></li>
+          <li><a href="../projetos/">Projetos sociais</a></li>
+          <li><a href="../imprensa/">Na imprensa</a></li>
+          <li><a href="../aula1/">Aula aberta</a></li>
+          <li><a href="../aulas/virtologia/">Aula ao vivo gratuita</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="../sistemas/">Humanização 2.0</a></h4>
+        <ul>
+          <li><a href="../sistemas/#evidencias">Evidências internacionais</a></li>
+          <li><a href="../aula2/">Aula aberta sobre a NR-1</a></li>
+          <li><a href="../aularh/">Aula aberta para RH</a></li>
+          <li><a href="../aulas/humanizacao/">Aula ao vivo gratuita</a></li>
+          <li><a href="../sistemas-humanizados/">O livro</a></li>
+          <li><a href="../pos-sistemas/">Pós-graduação</a></li>
+          <li><a href="../ondas/">As Três Ondas do Trabalho</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="../formacoes/">Formações e cursos</a></h4>
+        <ul>
+          <li><a href="../formacao/">Formação em Virtologia</a></li>
+          <li><a href="../pos-sistemas/">Pós-graduação em Sistemas Humanizados</a></li>
+          <li><a href="../formacoes/#intro-virtologia">Introdução à Virtologia</a></li>
+          <li><a href="../formacoes/#intro-sistemas">Introdução aos Sistemas Humanizados</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="../livros/">Livros</a></h4>
+        <ul>
+          <li><a href="../fundamentos/">Fundamentos da Virtologia</a></li>
+          <li><a href="../manual/">Manual de Desenvolvimento Humano em Virtudes</a></li>
+          <li><a href="../sistemas-humanizados/">Sistemas Humanizados</a></li>
+          <li><a href="../guia/">Guia das Virtudes</a></li>
+          <li><a href="../teimosia/">Teimosia de Viver</a></li>
+          <li><a href="../envelheci/">Envelheci, e Daí?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="../futuro/">Trazemos o Futuro</a></h4>
+        <div class="redes">
+          <a href="https://www.instagram.com/eduardocasarottooficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../img/icone-instagram.svg" alt=""></a>
+          <a href="https://linktw.in/qrGGUW" target="_blank" rel="noopener" aria-label="YouTube"><img src="../img/icone-youtube.svg" alt=""></a>
+          <a href="https://www.tiktok.com/@eduardocasarottooficial" target="_blank" rel="noopener" aria-label="TikTok"><img src="../img/icone-tiktok.svg" alt=""></a>
+        </div>
+      </div>
+    </div>
+    <div class="ressalva">
+      <p>Nos quadros com determinação biológica, a Virtologia soma-se ao tratamento médico e não o substitui.</p>
+      <div class="contatos">
+        <a href="mailto:grupo@institutovirtudes.com.br"><img src="../img/icone-email.svg" alt="" width="18" height="18">grupo@institutovirtudes.com.br</a>
+        <a href="https://wa.me/5564996428026" target="_blank" rel="noopener"><img src="../img/icone-whatsapp.svg" alt="" width="18" height="18">+55 64 99642-8026</a>
+      </div>
+      <p class="legais"><a href="../contato/">Fale conosco</a> · <a href="../trocas/">Trocas, devolução e reembolso</a> · <a href="../frete/">Política de Frete</a> · <a href="../privacidade/">Política de Privacidade</a></p>
+      <p class="copyright">&copy; 2026 Instituto Virtudes. Todos os direitos reservados.<br>
+        DCM Instituto Virtudes de Treinamento LTDA · CNPJ 33.247.144/0001-04<br>
+        Instituto Virtudes · Editora Virtudes</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/origem.js"></script>
+<script src="../js/depoimentos-dados.js"></script>
+<script src="../js/depoimentos-carrossel.js"></script>
+<script>
+/* clique nos botões de compra: avisa o Pixel e o Analytics qual oferta foi escolhida */
+document.querySelectorAll('a[data-oferta]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    var o = a.getAttribute('data-oferta');
+    try { if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: o }); } catch (e) {}
+    try { if (window.gtag) gtag('event', 'begin_checkout', { oferta: o }); } catch (e) {}
+  });
+});
+</script>
+<script src="../js/site.js"></script>
+</body>
+</html>

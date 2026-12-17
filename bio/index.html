@@ -62,5 +62,25 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
 </main>
 <footer><div class="wrap foot"><span>Instituto Virtudes · Trazemos o Futuro.</span><a href="../">Site institucional</a></div></footer>
 <script src="../js/origem.js"></script>
+<script>
+/* Bio com origem: o mesmo endereço serve às três redes, só muda o utm_source
+   (…/bio/?utm_source=instagram | tiktok | linkedin &utm_medium=bio).
+   O origem.js guarda a origem na visita e a leva aos formulários e checkouts;
+   aqui ela também entra na mensagem do WhatsApp, para a vendedora saber de qual rede o lead veio. */
+(function () {
+  var REDES = { instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn", youtube: "YouTube" };
+  var o = {}; try { o = (window.IVOrigem && IVOrigem.ler()) || {}; } catch (e) {}
+  var rede = REDES[String(o.utm_source || "").toLowerCase()];
+  if (!rede) return;
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://wa.me/"]'), function (a) {
+    try {
+      var u = new URL(a.href), t = u.searchParams.get("text") || "";
+      if (t.indexOf("(" + rede + ")") > -1) return;
+      t = t.replace("Vim pela página de links do Instituto Virtudes", "Vim pela página de links do Instituto Virtudes (" + rede + ")");
+      u.searchParams.set("text", t); a.href = u.toString();
+    } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
