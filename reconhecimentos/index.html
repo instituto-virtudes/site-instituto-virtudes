@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>
+/* Meta Pixel e Google Tag carregam logo depois que a página abre (no primeiro movimento da pessoa ou em 3,5 s),
+   para não travar a abertura no celular. Nada se perde: os eventos esperam na fila e saem quando carregam. */
+(function(){var fila=[],ok=false,ev=["pointerdown","keydown","touchstart","mousemove","wheel"];
+function vai(e){if(ok||(e&&e.isTrusted===false))return;ok=true;ev.forEach(function(t){removeEventListener(t,vai,true)});removeEventListener("scroll",vai);fila.forEach(function(f){f()});}
+window.ivDepois=function(f){ok?f():fila.push(f)};
+ev.forEach(function(t){addEventListener(t,vai,{capture:true,passive:true})});
+addEventListener("scroll",vai,{passive:true});
+addEventListener("load",function(){setTimeout(vai,3500)});})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Artigos, certificados e reconhecimentos | Instituto Virtudes</title>
+<meta name="description" content="Prêmio de 1º lugar no VI Brazilian Congress of Health, selo de Organização Embaixadora da Cultura de Paz, trabalhos no 7º Congresso Brasileiro Psicologia: Ciência e Profissão, palestras no TJSP, MPMT e sistema prisional e artigos científicos da Virtologia.">
+<link rel="canonical" href="https://institutovirtudes.com.br/reconhecimentos/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Instituto Virtudes">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://institutovirtudes.com.br/reconhecimentos/">
+<meta property="og:title" content="Artigos, certificados e reconhecimentos">
+<meta property="og:description" content="Prêmio de 1º lugar, selo de Embaixadora da Cultura de Paz, trabalhos em congresso, palestras em instituições e artigos científicos de Eduardo Casarotto e da Virtologia.">
+<meta property="og:image" content="https://institutovirtudes.com.br/img/og-padrao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Instituto Virtudes">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Artigos, certificados e reconhecimentos">
+<meta name="twitter:description" content="Prêmio de 1º lugar, selo de Embaixadora da Cultura de Paz, trabalhos em congresso, palestras em instituições e artigos científicos de Eduardo Casarotto e da Virtologia.">
+<meta name="twitter:image" content="https://institutovirtudes.com.br/img/og-padrao.jpg">
+
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../css/estilo.css">
+<link rel="stylesheet" href="../css/projetos.css">
+<style>
+.rc-selos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:30px 0 0}
+.rc-selos img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--borda,#C7D0DA);border-radius:var(--raio-card,4px);padding:18px 22px}
+.rc-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0 0}
+.rc-grade.rc-duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rc-cert{margin:0;background:#fff;border:1px solid var(--borda,#C7D0DA);border-radius:var(--raio-card,4px);padding:14px 14px 18px;display:flex;flex-direction:column}
+.rc-cert a{border:0;display:block;position:relative;padding-top:71%;background:#F7F9FB;border-radius:3px}
+.rc-cert a img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);max-width:none;object-fit:contain;display:block;border:0;border-radius:2px}
+.rc-cert figcaption{margin:14px 4px 0;font-size:15px;line-height:1.5;color:var(--texto,#050D14)}
+.rc-cert figcaption b{display:block;font-size:16px;margin-bottom:4px}
+.rc-cert figcaption span{display:block;font-size:14px;color:var(--apoio,#6B7A8C);margin-top:6px}
+.rc-guia{display:grid;grid-template-columns:minmax(0,1.15fr) 150px minmax(0,1fr);gap:32px;align-items:center;background:var(--pastel-azul,#EEF3FA);border-radius:var(--raio-card,4px);padding:28px 32px;margin:32px 0 0}
+.rc-guia > a{border:0}
+.rc-guia img{width:100%;height:auto;display:block}
+.rc-guia .rc-guia-cert img{border:1px solid #D6E0EC;border-radius:3px;background:#fff}
+.rc-guia h3{margin:0 0 8px}
+.rc-guia p{margin:0 0 14px}
+.rc-artigos{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
+.rc-artigos li{background:#fff;border:1px solid var(--borda,#C7D0DA);border-left:3px solid var(--azul,#2C63C0);border-radius:var(--raio-card,4px);padding:20px 24px;margin:0}
+.rc-artigos .veic{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--apoio,#6B7A8C);margin:0 0 6px}
+.rc-artigos h3{font-size:19px;line-height:1.35;margin:0 0 6px}
+.rc-artigos .aut{font-size:15px;color:var(--apoio,#6B7A8C);margin:0}
+.rc-artigos .pj-acoes{margin-top:12px}
+.rc-premio{display:inline-block;font-size:13px;font-weight:700;color:#7A5A1E;background:#F7EBD3;border-radius:4px;padding:3px 8px;margin-left:6px;vertical-align:2px;letter-spacing:.02em}
+@media (max-width:900px){.rc-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-guia{grid-template-columns:minmax(0,1fr) 120px}.rc-guia > div:last-child{grid-column:1 / -1}}
+@media (max-width:600px){.rc-grade,.rc-grade.rc-duas,.rc-selos{grid-template-columns:minmax(0,1fr)}.rc-guia{grid-template-columns:minmax(0,1fr);padding:22px}.rc-guia > a:nth-child(2){max-width:140px;margin:0 auto}}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+ivDepois(function(){s.parentNode.insertBefore(t,s)})}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '386437925348155');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
+/></noscript>
+<!-- Fim Meta Pixel -->
+<!-- Google tag (gtag.js) -->
+<script>ivDepois(function(){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-3XCMQHKG5N";document.head.appendChild(g)});</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3XCMQHKG5N');
+</script>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-int">
+    <a href="../" class="marca"><img src="../img/logo-instituto-virtudes.png" alt="Instituto Virtudes - Humanização e Virtologia" width="439" height="120"></a>
+    <div class="topo-lado"><span class="grupo-nota">Instituto Virtudes · Grupo Virtudes</span><a class="btn-topo" href="../contato/">Fale conosco</a></div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu">Menu <span aria-hidden="true">&#8801;</span></button>
+    <nav>
+      <ul class="menu" id="menu">
+        <li class="tem-sub">
+          <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Virtologia <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
+          <ul class="submenu">
+            <li><a href="../virtologia/">O que é a Virtologia</a></li>
+            <li><a href="../formacao/">Formação em Virtologia</a></li>
+            <li><a href="../teorias/">Diante de outras grandes teorias</a></li>
+            <li><a href="../depoimentos/">Depoimentos</a></li>
+            <li><a href="../aula1/">Aula aberta</a></li>
+            <li><a href="../aulas/virtologia/">Aula ao vivo gratuita</a></li>
+          </ul>
+        </li>
+        <li class="tem-sub">
+          <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Humanização 2.0 <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
+          <ul class="submenu">
+            <li><a href="../sistemas/">Entenda a transformação</a></li>
+            <li><a href="../sistemas/#evidencias">Evidências internacionais</a></li>
+            <li><a href="../pos-sistemas/">Pós-graduação em Sistemas Humanizados</a></li>
+            <li><a href="../sistemas-humanizados/">O livro Sistemas Humanizados</a></li>
+            <li><a href="../aula2/">Aula aberta sobre a NR-1</a></li>
+            <li><a href="../aularh/">Aula aberta para RH</a></li>
+            <li><a href="../aulas/humanizacao/">Aula ao vivo gratuita</a></li>
+            <li><a href="../ondas/">As Três Ondas do Trabalho</a></li>
+          </ul>
+        </li>
+        <li class="tem-sub">
+          <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Formações e cursos <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
+          <ul class="submenu">
+            <li><a href="../formacao/">Formação em Virtologia</a></li>
+            <li><a href="../pos-sistemas/">Pós-graduação em Sistemas Humanizados</a></li>
+            <li><a href="../iniciacao/">Curso Iniciação à Virtologia Clínica</a></li>
+            <li><a href="../formacoes/#intro-sistemas">Curso de Introdução aos Sistemas Humanizados</a></li>
+            <li><a href="../formacoes/">Todas as formações e cursos</a></li>
+          </ul>
+        </li>
+        <li class="tem-sub">
+          <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Livros <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
+          <ul class="submenu">
+            <li><a href="../14-obras/">Coleção Especial · 14 obras</a></li>
+            <li><a href="../fundamentos/">Fundamentos da Virtologia</a></li>
+            <li><a href="../manual/">Manual de Desenvolvimento Humano em Virtudes</a></li>
+            <li><a href="../sistemas-humanizados/">Sistemas Humanizados · Humanização 2.0</a></li>
+            <li><a href="../guia/">Guia das Virtudes</a></li>
+            <li><a href="../teimosia/">Teimosia de Viver</a></li>
+            <li><a href="../envelheci/">Envelheci, e Daí?</a></li>
+            <li><a href="../livros/">Todos os livros</a></li>
+          </ul>
+        </li>
+        <li><a href="../palestras/">Palestras</a></li>
+        <li><a href="../futuro/">Trazemos o Futuro</a></li>
+        <li><a href="../inteiras/" target="_blank" rel="noopener">Inteiras</a></li>
+        <li><a href="https://humanizacao.com" target="_blank" rel="noopener">Nossa ONG</a></li>
+        <li><a href="../contato/">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="pj-hero">
+  <div class="wrap">
+    <p class="kicker">Ciência e reconhecimento</p>
+    <h1>Artigos, certificados e reconhecimentos</h1>
+    <p class="lead">A Virtologia e a Humanização 2.0 são apresentadas em congressos, publicadas em revistas científicas e levadas a tribunais, ministérios públicos e unidades prisionais. Aqui estão os registros desse trabalho.</p>
+    <nav class="pj-nav" aria-label="Nesta página"><a href="#premios">Prêmios e selos</a><a href="#congresso">Congresso de Psicologia</a><a href="#palestras">Palestras em instituições</a><a href="#artigos">Artigos científicos</a><a href="../imprensa/">Na imprensa</a></nav>
+  </div>
+</section>
+
+<section class="pj-sec" id="premios">
+  <div class="wrap">
+    <p class="kicker">Prêmios e selos</p>
+    <h2>Embaixadores da Cultura de Paz e 1º lugar em congresso de saúde.</h2>
+    <p>O Instituto Virtudes e o Instituto Humanar receberam o reconhecimento de <strong>Instituição Embaixadora da Cultura de Paz 2026-2027</strong>, do movimento Londrina Pazeando, pelo compromisso de promover a paz, o diálogo, o respeito e a união, dentro e fora do seu ambiente de trabalho.</p>
+    <div class="rc-selos">
+      <img src="../img/reconhecimentos/selo-cultura-de-paz-instituto-virtudes.webp" alt="Selo Instituto Virtudes, Instituição Embaixadora da Cultura de Paz 2026-2027, Londrina Pazeando 26 anos." width="1200" height="486" loading="lazy">
+      <img src="../img/reconhecimentos/selo-cultura-de-paz-instituto-humanar.webp" alt="Selo Instituto Humanar, Instituição Embaixadora da Cultura de Paz 2026-2027, Londrina Pazeando 26 anos." width="1200" height="486" loading="lazy">
+    </div>
+    <div class="rc-grade">
+      <figure class="rc-cert"><a href="../img/reconhecimentos/reconhecimento-cultura-de-paz-instituto-virtudes.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/reconhecimento-cultura-de-paz-instituto-virtudes.webp" alt="Reconhecimento de Organização Embaixadora da Cultura de Paz 2026-2027 concedido ao Instituto Virtudes pelo Londrina Pazeando." width="1500" height="1060" loading="lazy"></a><figcaption><b>Instituto Virtudes</b>Reconhecimento de Organização Embaixadora da Cultura de Paz.<span>Londrina Pazeando · 2026-2027</span></figcaption></figure>
+      <figure class="rc-cert"><a href="../img/reconhecimentos/reconhecimento-cultura-de-paz-instituto-humanar.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/reconhecimento-cultura-de-paz-instituto-humanar.webp" alt="Reconhecimento de Organização Embaixadora da Cultura de Paz 2026-2027 concedido ao Instituto Humanar pelo Londrina Pazeando." width="1500" height="1060" loading="lazy"></a><figcaption><b>Instituto Humanar</b>Reconhecimento de Organização Embaixadora da Cultura de Paz.<span>Londrina Pazeando · 2026-2027</span></figcaption></figure>
+      <figure class="rc-cert"><a href="../img/projetos/premiacao-brch.webp" target="_blank" rel="noopener"><img src="../img/projetos/premiacao-brch.webp" alt="Certificado de 1º lugar do artigo Formando o futuro: a Virtologia como caminho ético para a saúde mental infantojuvenil, de Eduardo Casarotto, no VI Brazilian Congress of Health." width="1600" height="1159" loading="lazy"></a><figcaption><b>1º lugar no VI Brazilian Congress of Health</b>O artigo <em>Formando o futuro: a Virtologia como caminho ético para a saúde mental infantojuvenil</em> foi o vencedor do congresso.<span>Brazilian Journals · 11 de junho de 2025</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pj-sec pj-neutro" id="congresso">
+  <div class="wrap">
+    <p class="kicker">7º Congresso Brasileiro Psicologia: Ciência e Profissão</p>
+    <h2>Três trabalhos da Virtologia apresentados em congresso nacional de psicologia.</h2>
+    <p>De 19 a 22 de novembro de 2025, na Universidade Católica de Brasília (UCB), em Taguatinga, Eduardo Casarotto apresentou três trabalhos na categoria Comunicação Oral: um sobre crianças e adolescentes, um sobre reintegração penal e um sobre o tratamento de transtornos psicológicos.</p>
+    <div class="rc-guia">
+      <a class="rc-guia-cert" href="../img/reconhecimentos/certificado-crp-guia-das-virtudes.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/certificado-crp-guia-das-virtudes.webp" alt="Certificado do 7º Congresso Brasileiro Psicologia: Ciência e Profissão pela apresentação do trabalho Guia das Virtudes: desenvolvimento socioemocional em crianças e adolescentes por meio da Virtologia." width="1400" height="989" loading="lazy"></a>
+      <a href="../guia/"><img src="../img/livros/guia-das-virtudes.png" alt="Mockup do livro Guia das Virtudes, de Eduardo Casarotto." width="623" height="1080" loading="lazy"></a>
+      <div>
+        <p class="kicker" style="margin-bottom:8px">Educação · 22 de novembro de 2025</p>
+        <h3>Guia das Virtudes: desenvolvimento socioemocional em crianças e adolescentes por meio da Virtologia</h3>
+        <p>O trabalho apresenta o Guia das Virtudes, o livro de atividades em que a criança e o adolescente treinam as 33 virtudes com exercícios de neuroplasticidade, junto com a família, a escola e o terapeuta.</p>
+        <a class="btn" href="../guia/">Conheça o Guia das Virtudes</a>
+      </div>
+    </div>
+    <div class="rc-grade rc-duas">
+      <figure class="rc-cert"><a href="../img/reconhecimentos/certificado-crp-reintegracao-penal.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/certificado-crp-reintegracao-penal.webp" alt="Certificado do 7º Congresso Brasileiro Psicologia: Ciência e Profissão pela apresentação do trabalho Transformando trajetórias com a Virtologia: a neuroplasticidade das virtudes como estratégia de reintegração penal." width="1400" height="989" loading="lazy"></a><figcaption><b>Transformando trajetórias com a Virtologia</b>A neuroplasticidade das virtudes como estratégia de reintegração penal.<span>Comunicação Oral · 20 de novembro de 2025</span></figcaption></figure>
+      <figure class="rc-cert"><a href="../img/reconhecimentos/certificado-crp-tratamento-de-transtornos.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/certificado-crp-tratamento-de-transtornos.webp" alt="Certificado do 7º Congresso Brasileiro Psicologia: Ciência e Profissão pela apresentação do trabalho Neuroplasticidade em virtudes no tratamento de transtornos psicológicos." width="1400" height="989" loading="lazy"></a><figcaption><b>Neuroplasticidade em virtudes no tratamento de transtornos psicológicos</b>Como os exercícios de neuroplasticidade das virtudes entram no tratamento clínico.<span>Comunicação Oral · 21 de novembro de 2025</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pj-sec" id="palestras">
+  <div class="wrap">
+    <p class="kicker">Palestras em instituições</p>
+    <h2>Da magistratura às unidades prisionais.</h2>
+    <p>A Virtologia é levada a quem decide e a quem executa a pena: escolas da magistratura e do Ministério Público, programas de reintegração social e unidades de custódia.</p>
+    <div class="rc-grade rc-duas">
+      <figure class="rc-cert"><a href="../img/reconhecimentos/atestado-epm-tjsp-execucao-penal.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/atestado-epm-tjsp-execucao-penal.webp" alt="Atestado da Escola Paulista da Magistratura, do Tribunal de Justiça de São Paulo, pela participação de Eduardo Casarotto como palestrante no curso A Execução Penal Contemporânea." width="1000" height="1413" loading="lazy"></a><figcaption><b>Escola Paulista da Magistratura · TJSP</b>Palestrante no curso <em>A Execução Penal Contemporânea</em>, sobre Conselho da Comunidade, educação, empregabilidade e a influência positiva dos projetos psicossociais no cumprimento da pena.<span>São Paulo · 1º de outubro de 2025</span></figcaption></figure>
+      <figure class="rc-cert"><a href="../img/reconhecimentos/certificado-mpmt-execucao-penal.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/certificado-mpmt-execucao-penal.webp" alt="Certificado do Ministério Público de Mato Grosso pela participação de Eduardo Casarotto no Painel 4: Ciência do Comportamento e a Transformação do Apenado." width="1256" height="861" loading="lazy"></a><figcaption><b>Ministério Público de Mato Grosso</b>Painel <em>Ciência do Comportamento e a Transformação do Apenado</em>, no Encontro Técnico Inteligência na Execução Penal e a Importância da Ressocialização.<span>Cuiabá · 29 de maio de 2026</span></figcaption></figure>
+      <figure class="rc-cert"><a href="../img/reconhecimentos/certificado-hctp-franco-da-rocha.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/certificado-hctp-franco-da-rocha.webp" alt="Certificado de palestrante do Hospital de Custódia e Tratamento Psiquiátrico Professor André Teixeira Lima, de Franco da Rocha, pela palestra Virtologia: O Novo Eu." width="1400" height="1050" loading="lazy"></a><figcaption><b>Hospital de Custódia de Franco da Rocha</b>Palestra <em>Virtologia: O Novo Eu</em> na unidade feminina do Hospital de Custódia e Tratamento Psiquiátrico Professor André Teixeira Lima.<span>Franco da Rocha · 3 de agosto de 2026</span></figcaption></figure>
+      <figure class="rc-cert"><a href="../img/reconhecimentos/certificado-semear-acao-pela-paz.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/certificado-semear-acao-pela-paz.webp" alt="Certificado de palestrante do Instituto Ação Pela Paz e do Programa Semear pelo evento Projetos Psicossociais, essenciais no processo de reintegração social de pessoas privadas de liberdade e egressas prisionais." width="1400" height="991" loading="lazy"></a><figcaption><b>Instituto Ação Pela Paz · Programa Semear</b>Palestrante no evento <em>Projetos Psicossociais: essenciais no processo de reintegração social de pessoas privadas de liberdade e egressas prisionais</em>.<span>São Paulo · 12 de agosto de 2025</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pj-sec pj-neutro" id="artigos">
+  <div class="wrap">
+    <p class="kicker">Artigos científicos</p>
+    <h2>A Virtologia e a Humanização 2.0 em revistas científicas.</h2>
+    <ul class="rc-artigos">
+      <li>
+        <p class="veic">Brazilian Journal of Health Review · v. 8, n. 3 · 2025</p>
+        <h3>Formando o futuro: a Virtologia como caminho ético para a saúde mental infantojuvenil <span class="rc-premio">1º lugar no VI BrCH</span></h3>
+        <p class="aut">Eduardo Casarotto · DOI 10.34119/bjhrv8n3-231</p>
+        <div class="pj-acoes"><a class="link-seta" href="../arquivos/artigos/bjhr-formando-o-futuro-virtologia-saude-mental-infantojuvenil.pdf" target="_blank" rel="noopener">Ler o artigo (PDF)</a><a class="link-seta" href="https://doi.org/10.34119/bjhrv8n3-231" target="_blank" rel="noopener">Ver na revista</a></div>
+      </li>
+      <li>
+        <p class="veic">Brazilian Journal of Health Review · v. 8, n. 2 · 2025</p>
+        <h3>Transformando trajetórias com a Virtologia: a neuroplasticidade das virtudes como estratégia de reintegração penal</h3>
+        <p class="aut">Eduardo Casarotto · DOI 10.34119/bjhrv8n2-404</p>
+        <div class="pj-acoes"><a class="link-seta" href="../arquivos/artigos/bjhr-transformando-trajetorias-virtologia-reintegracao-penal.pdf" target="_blank" rel="noopener">Ler o artigo (PDF)</a><a class="link-seta" href="https://doi.org/10.34119/bjhrv8n2-404" target="_blank" rel="noopener">Ver na revista</a></div>
+      </li>
+      <li>
+        <p class="veic">Educere: Revista da Educação da UNIPAR · v. 26, n. 1 · 2026</p>
+        <h3>Formando o futuro: a Virtologia como caminho ético para a saúde mental infantojuvenil</h3>
+        <p class="aut">Eduardo Casarotto e Flávia Fontana · DOI 10.25110/educere.v26i1.2026-12175</p>
+        <div class="pj-acoes"><a class="link-seta" href="../arquivos/artigos/educere-unipar-formando-o-futuro-virtologia.pdf" target="_blank" rel="noopener">Ler o artigo (PDF)</a><a class="link-seta" href="https://doi.org/10.25110/educere.v26i1.2026-12175" target="_blank" rel="noopener">Ver na revista</a></div>
+      </li>
+      <li>
+        <p class="veic">Artigo · Humanização 2.0</p>
+        <h3>Humanização 2.0: um paradigma inovador para promover a saúde integral do trabalhador e fortalecer a sustentabilidade organizacional em conexão com a NR-1</h3>
+        <p class="aut">Sandra Regina de Almeida e Eduardo Casarotto</p>
+        <div class="pj-acoes"><a class="link-seta" href="../arquivos/artigos/humanizacao-2-0-paradigma-inovador-saude-do-trabalhador-nr1.pdf" target="_blank" rel="noopener">Ler o artigo (PDF)</a><a class="link-seta" href="../sistemas-humanizados/">Conheça o livro Sistemas Humanizados</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="pj-final sem-faixa">
+  <div class="wrap">
+    <p class="kicker">Quero ajudar</p>
+    <h2>Sua instituição pode se aproximar dessa história.</h2>
+    <p>Apresente seu interesse em cooperações, aplicação dos projetos ou formas de ampliar o acesso aos materiais e às ações educativas.</p>
+    <div class="pj-acoes"><a class="btn" href="https://humanizacao.com/contato/index.html" target="_blank" rel="noopener">Apresente o interesse da sua instituição ↗</a><a class="btn-sec" href="https://humanizacao.com" target="_blank" rel="noopener">Conheça nossa ONG ↗</a></div>
+    <p class="pj-aviso">Você será redirecionado para o site da nossa ONG, o Instituto Humanar, que cuida deste projeto.</p>
+    <p class="pj-grupo">O Instituto Humanar integra o Grupo Virtudes. Humanar e Instituto Virtudes são instituições distintas e preservam suas responsabilidades em cada iniciativa.</p>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap-largo">
+    <div class="rodape-cols">
+      <div>
+        <h4><a href="../virtologia/">Virtologia</a></h4>
+        <ul>
+          <li><a href="../teorias/">Diante de outras grandes teorias</a></li>
+          <li><a href="../depoimentos/">Depoimentos</a></li>
+          <li><a href="../projetos/">Projetos sociais</a></li>
+          <li><a href="../imprensa/">Na imprensa</a></li>
+          <li><a href="../reconhecimentos/">Artigos e reconhecimentos</a></li>
+          <li><a href="../aula1/">Aula aberta</a></li>
+          <li><a href="../aulas/virtologia/">Aula ao vivo gratuita</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="../sistemas/">Humanização 2.0</a></h4>
+        <ul>
+          <li><a href="../sistemas/#evidencias">Evidências internacionais</a></li>
+          <li><a href="../aula2/">Aula aberta sobre a NR-1</a></li>
+          <li><a href="../aularh/">Aula aberta para RH</a></li>
+          <li><a href="../aulas/humanizacao/">Aula ao vivo gratuita</a></li>
+          <li><a href="../sistemas-humanizados/">O livro</a></li>
+          <li><a href="../pos-sistemas/">Pós-graduação</a></li>
+          <li><a href="../ondas/">As Três Ondas do Trabalho</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="../formacoes/">Formações e cursos</a></h4>
+        <ul>
+          <li><a href="../formacao/">Formação em Virtologia</a></li>
+          <li><a href="../pos-sistemas/">Pós-graduação em Sistemas Humanizados</a></li>
+          <li><a href="../iniciacao/">Iniciação à Virtologia Clínica</a></li>
+          <li><a href="../formacoes/#intro-sistemas">Introdução aos Sistemas Humanizados</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="../livros/">Livros</a></h4>
+        <ul>
+          <li><a href="../fundamentos/">Fundamentos da Virtologia</a></li>
+          <li><a href="../manual/">Manual de Desenvolvimento Humano em Virtudes</a></li>
+          <li><a href="../sistemas-humanizados/">Sistemas Humanizados</a></li>
+          <li><a href="../guia/">Guia das Virtudes</a></li>
+          <li><a href="../teimosia/">Teimosia de Viver</a></li>
+          <li><a href="../envelheci/">Envelheci, e Daí?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><a href="../futuro/">Trazemos o Futuro</a></h4>
+        <div class="redes">
+          <a href="https://www.instagram.com/eduardocasarottooficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../img/icone-instagram.svg" alt=""></a>
+          <a href="https://linktw.in/qrGGUW" target="_blank" rel="noopener" aria-label="YouTube"><img src="../img/icone-youtube.svg" alt=""></a>
+          <a href="https://www.tiktok.com/@eduardocasarottooficial" target="_blank" rel="noopener" aria-label="TikTok"><img src="../img/icone-tiktok.svg" alt=""></a>
+        </div>
+      </div>
+    </div>
+    <div class="ressalva">
+      <p>Nos quadros com determinação biológica, a Virtologia soma-se ao tratamento médico e não o substitui.</p>
+      <div class="contatos">
+        <a href="mailto:grupo@institutovirtudes.com.br"><img src="../img/icone-email.svg" alt="" width="18" height="18">grupo@institutovirtudes.com.br</a>
+        <a href="https://wa.me/5564996428026" target="_blank" rel="noopener"><img src="../img/icone-whatsapp.svg" alt="" width="18" height="18">+55 64 99642-8026</a>
+      </div>
+      <p class="legais"><a href="../contato/">Fale conosco</a> · <a href="../trocas/">Trocas, devolução e reembolso</a> · <a href="../frete/">Política de Frete</a> · <a href="../privacidade/">Política de Privacidade</a></p>
+      <p class="copyright">&copy; 2026 Instituto Virtudes. Todos os direitos reservados.<br>
+        DCM Instituto Virtudes de Treinamento LTDA · CNPJ 33.247.144/0001-04<br>
+        Instituto Virtudes · Editora Virtudes</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/origem.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>
