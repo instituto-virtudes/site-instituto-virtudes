@@ -377,7 +377,9 @@
           mostrarSucesso(link);
           if (novaAba) { if (janela && !janela.closed) { try { janela.location.href = link; } catch (x) {} } }
           else if (!soBotoes) setTimeout(function () { window.location.href = link; }, 350);
-          if (op.aoConcluir) op.aoConcluir();
+          /* a página recebe só o mínimo para medir: o número da inscrição salva
+             e a área que o servidor validou e gravou (nenhum dado pessoal) */
+          if (op.aoConcluir) op.aoConcluir({ inscricao_id: res.d.inscricao_id || "", trilha: op.sit.chave, aula_id: A.id, area_atuacao: corpo.area_atuacao });
         })
         .catch(function () {
           if (janela) { try { janela.close(); } catch (x) {} }

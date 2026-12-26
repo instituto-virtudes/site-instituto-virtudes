@@ -70,6 +70,30 @@
     }
   }
 
+  /* ---------- Meta: cadastro de quem declara atuar em saúde mental ----------
+     Evento personalizado LeadProfissionalVirtologia, ALÉM do Lead normal (que
+     continua em aulas/inscricao.js, igual para todas as áreas).
+     - Só roda depois que o servidor confirma que a inscrição foi salva.
+     - Só para area_atuacao = "saude_mental" (ocupação autodeclarada).
+     - eventID fixo por inscrição: "lpv_" + número da inscrição no Supabase. O
+       mesmo contato na mesma aula tem sempre o mesmo número. Se um dia houver
+       API de Conversões, ela deve enviar este mesmo nome e este mesmo id.
+     - A marca no navegador impede repetir ao recarregar, voltar ou reenviar.
+     - Não leva a resposta, o objetivo nem dado pessoal. Falha aqui nunca
+       atrapalha o cadastro nem o acesso às aulas. */
+  function medirProfissional(d) {
+    try {
+      if (!d || d.trilha !== "virtologia" || d.area_atuacao !== "saude_mental") return;
+      if (!/^[0-9a-f-]{36}$/i.test(d.inscricao_id || "") || !window.fbq) return;
+      var marca = "iv_meta_lpv_" + d.inscricao_id;
+      if (ler(marca)) return;
+      gravar(marca, "1");
+      fbq("trackCustom", "LeadProfissionalVirtologia",
+        { content_name: "Aulas gratuitas de Virtologia", content_category: "virtologia" },
+        { eventID: "lpv_" + d.inscricao_id });
+    } catch (e) {}
+  }
+
   /* próxima aula ao vivo com data: mostra tema e data na lista do topo */
   function mostrarProxima() {
     var el = document.getElementById("lp-proxima");
@@ -115,7 +139,7 @@
         sucessoTexto: "Entre no grupo das aulas ao vivo e, depois, acesse as aulas.",
         botaoGrupo: "Entrar no grupo"
       },
-      aoConcluir: function () { liberar(true); }
+      aoConcluir: function (d) { medirProfissional(d); liberar(true); }
     });
     if (api.jaInscrito()) liberar(false);
   }
