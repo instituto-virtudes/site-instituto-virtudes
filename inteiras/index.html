@@ -279,7 +279,9 @@ footer a:hover{color:#fff}
 .tem-sub.aberto .submenu{display:block}
 @media (hover:hover){.tem-sub:hover .submenu{display:block}}
 .submenu a{display:block;padding:11px 22px;font-size:15px;white-space:nowrap;color:#050D14}
-@media (max-width:1060px){
+.marca{flex:0 0 auto}
+@media (min-width:1221px){.menu{gap:14px}.menu a,.menu-sub-btn{font-size:14px}}
+@media (max-width:1220px){
   .marca img{height:36px}
   .menu-btn{margin-left:auto}
   .menu-btn{display:block}
@@ -324,6 +326,7 @@ footer a:hover{color:#fff}
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu">Menu <span aria-hidden="true">&#8801;</span></button>
     <nav>
       <ul class="menu" id="menu">
+        <li><a href="https://humanizacao.com" target="_blank" rel="noopener">Nossa ONG</a></li>
         <li class="tem-sub">
           <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Virtologia <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
           <ul class="submenu">
@@ -348,6 +351,7 @@ footer a:hover{color:#fff}
             <li><a href="../ondas/">As Três Ondas do Trabalho</a></li>
           </ul>
         </li>
+        <li><a href="../reconhecimentos/">Reconhecimentos</a></li>
         <li class="tem-sub">
           <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Formações e cursos <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
           <ul class="submenu">
@@ -374,7 +378,6 @@ footer a:hover{color:#fff}
         <li><a href="../palestras/">Palestras</a></li>
         <li><a href="../futuro/">Trazemos o Futuro</a></li>
         <li><a href="./" aria-current="page">Inteiras</a></li>
-        <li><a href="https://humanizacao.com" target="_blank" rel="noopener">Nossa ONG</a></li>
         <li><a href="../contato/">Contato</a></li>
       </ul>
     </nav>

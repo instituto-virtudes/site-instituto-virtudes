@@ -23,7 +23,7 @@ addEventListener("load",function(){setTimeout(vai,3500)});})();
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://institutovirtudes.com.br/reconhecimentos/">
 <meta property="og:title" content="Artigos, certificados e reconhecimentos">
-<meta property="og:description" content="Prêmio de 1º lugar, selo de Embaixadora da Cultura de Paz, trabalhos em congresso, palestras em instituições e artigos científicos de Eduardo Casarotto e da Virtologia.">
+<meta property="og:description" content="Prêmio de 1º lugar, selo de Embaixadora da Cultura de Paz, trabalhos em congresso, palestras em instituições, depoimentos do sistema prisional e artigos científicos de Eduardo Casarotto e da Virtologia.">
 <meta property="og:image" content="https://institutovirtudes.com.br/img/og-padrao.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,13 +31,32 @@ addEventListener("load",function(){setTimeout(vai,3500)});})();
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Artigos, certificados e reconhecimentos">
-<meta name="twitter:description" content="Prêmio de 1º lugar, selo de Embaixadora da Cultura de Paz, trabalhos em congresso, palestras em instituições e artigos científicos de Eduardo Casarotto e da Virtologia.">
+<meta name="twitter:description" content="Prêmio de 1º lugar, selo de Embaixadora da Cultura de Paz, trabalhos em congresso, palestras em instituições, depoimentos do sistema prisional e artigos científicos de Eduardo Casarotto e da Virtologia.">
 <meta name="twitter:image" content="https://institutovirtudes.com.br/img/og-padrao.jpg">
 
 <link rel="icon" href="../img/favicon.png">
 <link rel="stylesheet" href="../css/estilo.css">
 <link rel="stylesheet" href="../css/projetos.css">
 <style>
+.rc-senado{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;margin:32px 0 0}
+.rc-senado > a{border:0;display:block}
+.rc-senado img{width:100%;height:auto;display:block;border-radius:var(--raio-card,4px)}
+.rc-senado h3{margin:0 0 8px}
+.rc-senado p{margin:0 0 14px}
+.rc-video{position:relative;max-width:920px;padding-top:min(56.25%,517px);margin:30px 0 0;background:#050D14;border-radius:var(--raio-card,4px);overflow:hidden}
+.rc-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rc-leg{font-size:14px;color:var(--apoio,#6B7A8C);margin:10px 0 0}
+.rc-falas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:30px 0 0}
+.rc-falas.rc-falas2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rc-falas.rc-falas1{grid-template-columns:minmax(0,1fr);max-width:760px;margin:18px 0 26px}
+.rc-falas blockquote{margin:0;padding:2px 0 2px 20px;border-left:3px solid var(--azul,#2C63C0);background:none}
+.rc-falas blockquote p{margin:0 0 10px;font-size:17px;line-height:1.55;color:var(--texto,#050D14)}
+.rc-falas cite{font-style:normal;font-size:14px;color:var(--apoio,#6B7A8C)}
+.rc-sub{margin:52px 0 0}
+.rc-sub + p{margin-top:10px}
+.rc-dep video{width:100%;aspect-ratio:16/9;height:auto;display:block;background:#050D14;border-radius:3px;object-fit:contain}
+.rc-ressalva{font-size:14.5px;color:var(--apoio,#6B7A8C);margin:6px 0 0}
+@media (max-width:900px){.rc-senado,.rc-falas,.rc-falas.rc-falas2{grid-template-columns:minmax(0,1fr)}}
 .rc-selos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:30px 0 0}
 .rc-selos img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--borda,#C7D0DA);border-radius:var(--raio-card,4px);padding:18px 22px}
 .rc-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0 0}
@@ -100,6 +119,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu">Menu <span aria-hidden="true">&#8801;</span></button>
     <nav>
       <ul class="menu" id="menu">
+        <li><a href="https://humanizacao.com" target="_blank" rel="noopener">Nossa ONG</a></li>
         <li class="tem-sub">
           <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Virtologia <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
           <ul class="submenu">
@@ -124,6 +144,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
             <li><a href="../ondas/">As Três Ondas do Trabalho</a></li>
           </ul>
         </li>
+        <li><a href="./" aria-current="page">Reconhecimentos</a></li>
         <li class="tem-sub">
           <button class="menu-sub-btn" aria-expanded="false" aria-haspopup="true">Formações e cursos <span class="seta-sub" aria-hidden="true">&#9662;</span></button>
           <ul class="submenu">
@@ -150,7 +171,6 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
         <li><a href="../palestras/">Palestras</a></li>
         <li><a href="../futuro/">Trazemos o Futuro</a></li>
         <li><a href="../inteiras/" target="_blank" rel="noopener">Inteiras</a></li>
-        <li><a href="https://humanizacao.com" target="_blank" rel="noopener">Nossa ONG</a></li>
         <li><a href="../contato/">Contato</a></li>
       </ul>
     </nav>
@@ -163,7 +183,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
     <p class="kicker">Ciência e reconhecimento</p>
     <h1>Artigos, certificados e reconhecimentos</h1>
     <p class="lead">A Virtologia e a Humanização 2.0 são apresentadas em congressos, publicadas em revistas científicas e levadas a tribunais, ministérios públicos e unidades prisionais. Aqui estão os registros desse trabalho.</p>
-    <nav class="pj-nav" aria-label="Nesta página"><a href="#premios">Prêmios e selos</a><a href="#congresso">Congresso de Psicologia</a><a href="#palestras">Palestras em instituições</a><a href="#artigos">Artigos científicos</a><a href="../imprensa/">Na imprensa</a></nav>
+    <nav class="pj-nav" aria-label="Nesta página"><a href="#premios">Prêmios e selos</a><a href="#congresso">Congresso de Psicologia</a><a href="#palestras">Palestras em instituições</a><a href="#sistema-prisional">Depoimentos do sistema prisional</a><a href="#artigos">Artigos científicos</a><a href="../imprensa/">Na imprensa</a></nav>
   </div>
 </section>
 
@@ -210,7 +230,16 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
   <div class="wrap">
     <p class="kicker">Palestras em instituições</p>
     <h2>Da magistratura às unidades prisionais.</h2>
-    <p>A Virtologia é levada a quem decide e a quem executa a pena: escolas da magistratura e do Ministério Público, programas de reintegração social e unidades de custódia.</p>
+    <p>A Virtologia é levada a quem decide e a quem executa a pena: escolas da magistratura e do Ministério Público, programas de reintegração social e unidades de custódia. E também ao Senado Federal.</p>
+    <div class="rc-senado">
+      <a href="https://www.youtube.com/watch?v=d7iPGH_BCbo" target="_blank" rel="noopener"><img src="../img/noticias/senado.jpg" alt="Eduardo Casarotto discursando na tribuna do Senado Federal, na celebração do Dia Internacional dos Direitos Humanos, em transmissão da TV Senado." width="1600" height="895" loading="lazy"></a>
+      <div>
+        <p class="kicker" style="margin-bottom:8px">Brasília · 8 de dezembro de 2025</p>
+        <h3>Senado Federal</h3>
+        <p>Eduardo Casarotto falou no Plenário sobre as bases da Virtologia e da Humanização 2.0, na sessão de celebração do Dia Internacional dos Direitos Humanos.</p>
+        <a class="link-seta" href="https://www.youtube.com/watch?v=d7iPGH_BCbo" target="_blank" rel="noopener">Assistir à sessão na TV Senado</a>
+      </div>
+    </div>
     <div class="rc-grade rc-duas">
       <figure class="rc-cert"><a href="../img/reconhecimentos/atestado-epm-tjsp-execucao-penal.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/atestado-epm-tjsp-execucao-penal.webp" alt="Atestado da Escola Paulista da Magistratura, do Tribunal de Justiça de São Paulo, pela participação de Eduardo Casarotto como palestrante no curso A Execução Penal Contemporânea." width="1000" height="1413" loading="lazy"></a><figcaption><b>Escola Paulista da Magistratura · TJSP</b>Palestrante no curso <em>A Execução Penal Contemporânea</em>, sobre Conselho da Comunidade, educação, empregabilidade e a influência positiva dos projetos psicossociais no cumprimento da pena.<span>São Paulo · 1º de outubro de 2025</span></figcaption></figure>
       <figure class="rc-cert"><a href="../img/reconhecimentos/certificado-mpmt-execucao-penal.webp" target="_blank" rel="noopener"><img src="../img/reconhecimentos/certificado-mpmt-execucao-penal.webp" alt="Certificado do Ministério Público de Mato Grosso pela participação de Eduardo Casarotto no Painel 4: Ciência do Comportamento e a Transformação do Apenado." width="1256" height="861" loading="lazy"></a><figcaption><b>Ministério Público de Mato Grosso</b>Painel <em>Ciência do Comportamento e a Transformação do Apenado</em>, no Encontro Técnico Inteligência na Execução Penal e a Importância da Ressocialização.<span>Cuiabá · 29 de maio de 2026</span></figcaption></figure>
@@ -220,7 +249,46 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="pj-sec pj-neutro" id="artigos">
+<section class="pj-sec pj-neutro" id="sistema-prisional">
+  <div class="wrap">
+    <p class="kicker">Sistema prisional</p>
+    <h2>Quem cumpre pena e quem trabalha no sistema conta o que mudou.</h2>
+    <p>No Programa O Novo Eu, pessoas privadas de liberdade treinam virtudes com exercícios de neuroplasticidade. No vídeo, recuperandos da APAC de São João del-Rei contam o que perceberam em si mesmos durante o programa.</p>
+    <div class="rc-video"><iframe src="https://www.youtube-nocookie.com/embed/4P1zhVAH7Z4?rel=0" title="Depoimentos de São João del-Rei sobre o programa de neuroplasticidade em virtudes" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="rc-leg">Depoimentos de São João del-Rei · 11min39s</p>
+    <p class="rc-ressalva">Cada relato é uma experiência pessoal. A Virtologia soma-se ao tratamento médico e não o substitui: medicação só se altera ou se interrompe com o médico.</p>
+    <div class="rc-falas">
+      <blockquote><p>“Realmente faz sentido esse título, Novo Eu, porque eu tô treinando meu cérebro, a minha personalidade, para ser uma nova pessoa.”</p><cite>Recuperando · 7min43s do vídeo</cite></blockquote>
+      <blockquote><p>“Minha irmã vem cá me visitar, ela me achou muito mudado, bem mais calmo, bem mais tranquilo.”</p><cite>Recuperando · 6min10s do vídeo</cite></blockquote>
+      <blockquote><p>“Agora, quando é para responder alguma coisa, eu penso primeiro antes de falar, para evitar que haja alguma discussão.”</p><cite>Recuperando · 2min31s do vídeo</cite></blockquote>
+    </div>
+
+    <h3 class="rc-sub">Outros depoimentos em vídeo</h3>
+    <div class="rc-grade">
+      <figure class="rc-cert rc-dep"><video controls preload="none" playsinline poster="https://humanizacao.com/assets/depoimentos/posters/adriana.jpg" aria-label="Adriana Alckmin, da direção penitenciária de Tupi Paulista"><source src="https://humanizacao.com/assets/depoimentos/videos/adriana.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="https://humanizacao.com/assets/depoimentos/videos/adriana.mp4">Abrir o vídeo</a>.</video><figcaption><b>Adriana Alckmin</b>Direção penitenciária · Tupi Paulista<span>2min11s</span></figcaption></figure>
+      <figure class="rc-cert rc-dep"><video controls preload="none" playsinline poster="https://humanizacao.com/assets/depoimentos/posters/juliana.jpg" aria-label="Juliana, psicóloga do sistema prisional"><source src="https://humanizacao.com/assets/depoimentos/videos/juliana.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="https://humanizacao.com/assets/depoimentos/videos/juliana.mp4">Abrir o vídeo</a>.</video><figcaption><b>Juliana</b>Psicóloga do sistema prisional<span>2min18s</span></figcaption></figure>
+      <figure class="rc-cert rc-dep"><video controls preload="none" playsinline poster="https://humanizacao.com/assets/depoimentos/posters/daniel.jpg" aria-label="Daniel, da Central de Atenção à Pessoa Egressa e Família"><source src="https://humanizacao.com/assets/depoimentos/videos/daniel.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="https://humanizacao.com/assets/depoimentos/videos/daniel.mp4">Abrir o vídeo</a>.</video><figcaption><b>Daniel</b>Central de Atenção à Pessoa Egressa e Família (CAEF)<span>1min20s</span></figcaption></figure>
+      <figure class="rc-cert rc-dep"><video controls preload="none" playsinline poster="https://humanizacao.com/assets/depoimentos/posters/judiciario.jpg" aria-label="Depoimento sobre a formação em humanização no Judiciário"><source src="https://humanizacao.com/assets/depoimentos/videos/judiciario.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="https://humanizacao.com/assets/depoimentos/videos/judiciario.mp4">Abrir o vídeo</a>.</video><figcaption><b>Humanização no Judiciário</b>Depoimento sobre a formação em humanização<span>57s</span></figcaption></figure>
+      <figure class="rc-cert rc-dep"><video controls preload="none" playsinline poster="https://humanizacao.com/assets/depoimentos/posters/leo.jpg" aria-label="Leo Precioso, presidente do Instituto Recomeçar 360"><source src="https://humanizacao.com/assets/depoimentos/videos/leo.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="https://humanizacao.com/assets/depoimentos/videos/leo.mp4">Abrir o vídeo</a>.</video><figcaption><b>Leo Precioso</b>Presidente do Instituto Recomeçar 360<span>1min14s</span></figcaption></figure>
+      <figure class="rc-cert rc-dep"><video controls preload="none" playsinline poster="https://humanizacao.com/assets/depoimentos/posters/apac-feminina.jpg" aria-label="Depoimentos da APAC feminina de São João del-Rei"><source src="https://humanizacao.com/assets/depoimentos/videos/apac-feminina.mp4" type="video/mp4">Seu navegador não reproduz este vídeo. <a href="https://humanizacao.com/assets/depoimentos/videos/apac-feminina.mp4">Abrir o vídeo</a>.</video><figcaption><b>APAC feminina</b>São João del-Rei<span>2min29s</span></figcaption></figure>
+    </div>
+
+    <h3 class="rc-sub">Relatos escritos depois das palestras</h3>
+    <div class="rc-falas rc-falas2">
+      <blockquote><p>“Poder fazer esta reflexão sobre um foco técnico trabalhando o contexto das virtudes a serem desenvolvidas ajuda a melhorar as relações de trabalho, bem como diminuir o assédio e aumentar a ajuda ao próximo.”</p><cite>Policial penal · <a href="https://humanizacao.com/assets/depoimentos/relatos/policial-penal-humanizacao-relacoes-de-trabalho.webp" target="_blank" rel="noopener">ver a carta original</a></cite></blockquote>
+      <blockquote><p>“Achei a palestra maravilhosa, e me ajudou bastante a rever os meus conceitos, e o que disse a respeito do orgulho foi muito importante para mim.”</p><cite>Pessoa privada de liberdade · <a href="https://humanizacao.com/assets/depoimentos/relatos/ppl-orgulho-rever-conceitos.webp" target="_blank" rel="noopener">ver a carta original</a></cite></blockquote>
+    </div>
+
+    <h3 class="rc-sub">O Novo Eu em Rondonópolis, Mato Grosso</h3>
+    <p>Em novembro de 2026, o Programa O Novo Eu começou na Penitenciária Major Eldo Sá Corrêa, com 25 participantes e um percurso de nove semanas.</p>
+    <div class="rc-falas rc-falas1">
+      <blockquote><p>“A ressocialização começa quando oferecemos oportunidades, despertamos responsabilidades e fortalecemos valores.”</p><cite>Direção da Penitenciária Major Eldo Sá Corrêa</cite></blockquote>
+    </div>
+    <div class="pj-acoes"><a class="btn" href="../novoeu-penitenciarias/">Conheça O Novo Eu</a><a class="link-seta" href="https://www.sejus.mt.gov.br/w/sejus-inicia-programa-de-autoconhecimento-para-25-reeducandos-em-penitenci%C3%A1ria-de-rondon%C3%B3polis" target="_blank" rel="noopener">Ler a notícia na Sejus-MT</a><a class="link-seta" href="https://humanizacao.com/depoimentos/index.html" target="_blank" rel="noopener">Ver todos os depoimentos no site da nossa ONG</a></div>
+  </div>
+</section>
+
+<section class="pj-sec" id="artigos">
   <div class="wrap">
     <p class="kicker">Artigos científicos</p>
     <h2>A Virtologia e a Humanização 2.0 em revistas científicas.</h2>

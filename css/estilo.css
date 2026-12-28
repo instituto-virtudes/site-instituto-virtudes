@@ -675,3 +675,6 @@ body:not(.home) main > section:first-child:not(.sem-faixa) .lead{max-width:780px
 .aviso-envio>span{flex:0 0 auto;font-size:28px;line-height:1}
 .aviso-envio p{margin:0;font-size:16px;line-height:1.5;color:#3A2E12}
 .aviso-envio strong{font-size:18px;color:#2A2008}
+
+/* em telas estreitas de computador, o submenu de Livros abre para a esquerda e não passa da borda */
+@media (min-width:1061px) and (max-width:1120px){.menu{gap:9px}.menu > li > a,.menu-sub-btn{font-size:13px;gap:4px}.menu > li:nth-last-child(5) .submenu,.menu > li:nth-last-child(6) .submenu{left:auto;right:-22px}}
