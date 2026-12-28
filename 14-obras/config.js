@@ -41,8 +41,8 @@ window.COLECAO = {
   limiteAutografos: 100,
 
   /* ---------- envio ---------- */
-  dataEnvio: "5 de janeiro de 2027",   // data em que os envios começam (aparece em toda a página)
-  dataEnvioCurta: "5 de janeiro",      // versão curta, usada no topo e na barra do celular
+  dataEnvio: "6 de janeiro de 2027",   // data em que os envios começam (aparece em toda a página)
+  dataEnvioCurta: "6 de janeiro",      // versão curta, usada no topo e na barra do celular
   encerramentoVendas: "", // ex.: "A pré-venda vai até 30 de novembro de 2026."
 
   /* ---------- suporte ---------- */

@@ -669,3 +669,9 @@ body:not(.home) main > section:first-child:not(.sem-faixa) .lead{max-width:780px
   .pj-cards2 > .pj-card,.pj-passos > li,.exemplos > div,.filtros > div,.am-tres > div,.sabe-lista > li,
   .cards > .card,.seq > .passo,.aulas > div,.palestras > .palestra,.forcas > .forca,.forcas-col > .forca,
   .blocos > .bloco,.hist > .hist-caixa,.crit > .crit-caixa,.termos > div,.pj-imprensa > li,.bases-grade > .base,.caminhos-grade > .caminho,.wrap > .curso):not(.caixa *,.caixa-pastel *,.au-aula *,.lp-passos *,.fundo-claro *):not(#iv) .link-seta{text-decoration:none}
+
+/* aviso da data de envio dos livros físicos (páginas de livro, /livros/ e /frete/) */
+.aviso-envio{display:flex;align-items:center;gap:16px;max-width:760px;margin:30px auto 18px;background:#FFF6DF;border:2px solid #C9962E;border-radius:var(--raio-card);padding:16px 22px}
+.aviso-envio>span{flex:0 0 auto;font-size:28px;line-height:1}
+.aviso-envio p{margin:0;font-size:16px;line-height:1.5;color:#3A2E12}
+.aviso-envio strong{font-size:18px;color:#2A2008}
