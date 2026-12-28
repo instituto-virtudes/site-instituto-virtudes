@@ -70,20 +70,54 @@
     }
   }
 
-  /* ---------- Meta: cadastro de quem declara atuar em saúde mental ----------
+  /* ---------- perguntas só desta página ----------
+     As outras páginas continuam com o formulário de sempre (aulas/config.js).
+     Os valores (esquerda) são os que ficam no banco: não renomear.
+     Os que já existiam e não mudaram de sentido foram mantidos. São novos:
+       atuar_como_terapeuta   não é o antigo "transicao_carreira", que era genérico
+       outro_motivo           abre um campo para a pessoa escrever */
+  var MOTIVO_TERAPEUTA = "atuar_como_terapeuta";
+  var PERGUNTAS = {
+    formato: "aula1-2026-12",
+    area: [
+      { valor: "saude_mental", rotulo: "Psicologia, psicanálise, terapia ou saúde mental" },
+      { valor: "rh_gestao_pessoas", rotulo: "RH ou gestão de pessoas" },
+      { valor: "consultoria_organizacional", rotulo: "Consultoria empresarial ou atuação organizacional" },
+      { valor: "outra_area", rotulo: "Outra área profissional" },
+      { valor: "estudante", rotulo: "Sou apenas estudante" }
+    ],
+    areaComProfissao: "outra_area",
+    perguntaProfissao: "Qual é a sua profissão ou área de atuação?",
+    perguntaMotivos: "O que você busca com estas aulas?",
+    motivoComTexto: "outro_motivo",
+    perguntaMotivo: "O que você busca?",
+    dicaMotivos: "Você pode selecionar mais de uma opção.",
+    motivos: [
+      { valor: "desenvolvimento_pessoal", rotulo: "Meu desenvolvimento pessoal" },
+      { valor: "aprimorar_atuacao", rotulo: "Aprimorar minha atuação profissional" },
+      { valor: MOTIVO_TERAPEUTA, rotulo: "Estou querendo me tornar terapeuta" },
+      { valor: "aplicar_em_organizacoes", rotulo: "Aplicar o conteúdo em equipes ou organizações" },
+      { valor: "outro_motivo", rotulo: "Outro motivo" }
+    ]
+  };
+
+  /* ---------- Meta: quem atua em saúde mental ou quer atuar como terapeuta ----------
      Evento personalizado LeadProfissionalVirtologia, ALÉM do Lead normal (que
      continua em aulas/inscricao.js, igual para todas as áreas).
      - Só roda depois que o servidor confirma que a inscrição foi salva.
-     - Só para area_atuacao = "saude_mental" (ocupação autodeclarada).
+     - Dispara se a área for "saude_mental" OU se "atuar_como_terapeuta" estiver
+       entre os motivos. Quem atende às duas condições dispara uma vez só.
      - eventID fixo por inscrição: "lpv_" + número da inscrição no Supabase. O
        mesmo contato na mesma aula tem sempre o mesmo número. Se um dia houver
        API de Conversões, ela deve enviar este mesmo nome e este mesmo id.
      - A marca no navegador impede repetir ao recarregar, voltar ou reenviar.
-     - Não leva a resposta, o objetivo nem dado pessoal. Falha aqui nunca
+     - Não leva as respostas, os textos escritos nem dado pessoal. Falha aqui nunca
        atrapalha o cadastro nem o acesso às aulas. */
   function medirProfissional(d) {
     try {
-      if (!d || d.trilha !== "virtologia" || d.area_atuacao !== "saude_mental") return;
+      if (!d || d.trilha !== "virtologia") return;
+      var querSerTerapeuta = (d.motivos_interesse || []).indexOf(MOTIVO_TERAPEUTA) !== -1;
+      if (d.area_atuacao !== "saude_mental" && !querSerTerapeuta) return;
       if (!/^[0-9a-f-]{36}$/i.test(d.inscricao_id || "") || !window.fbq) return;
       var marca = "iv_meta_lpv_" + d.inscricao_id;
       if (ler(marca)) return;
@@ -129,9 +163,10 @@
       grupo: "botoes",
       utmFixas: utmsFixas(),
       rolarPara: cartao,
+      perguntas: PERGUNTAS,
       textos: {
         titulo1: "Seus dados de contato",
-        texto1: "São três etapas curtas.",
+        texto1: "",
         antesBotao: "Ao clicar no botão abaixo, você recebe o acesso às 5 aulas completas e o link do grupo das aulas ao vivo de Virtologia. É pelo grupo que avisamos as próximas aulas ao vivo e enviamos o link do Zoom.",
         botaoFinal: "Concluir e receber as aulas",
         statusOk: "Inscrição concluída. Siga os dois passos para entrar no grupo e assistir às aulas.",

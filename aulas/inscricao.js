@@ -98,6 +98,13 @@
     }).join("");
   }
 
+  /* várias respostas: caixas de seleção com o mesmo visual das opções únicas */
+  function caixas(nome, lista) {
+    return lista.map(function (o) {
+      return '<label class="opcao"><input type="checkbox" name="' + nome + '" value="' + esc(o.valor) + '" aria-describedby="erro-' + nome + '"><span>' + esc(o.rotulo) + "</span></label>";
+    }).join("");
+  }
+
   var UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"];
   var IDS = ["campaign_id", "adset_id", "ad_id", "fbclid"];
 
@@ -114,6 +121,17 @@
                         específica: titulo1, texto1, antesBotao, botaoFinal,
                         statusOk, sucessoTitulo, sucessoTexto, botaoGrupo.
                         Sem ele, valem os textos de sempre.
+       opcoes.perguntas (opcional) troca as perguntas numa página específica.
+                        Hoje só a /aula1/ usa (ver aula1/landing.js):
+                          formato          nome da versão, vai para o servidor
+                          area             lista de áreas desta página
+                          areaComProfissao área que abre o campo de profissão
+                          perguntaProfissao
+                          perguntaMotivos, dicaMotivos, motivos (várias respostas)
+                          motivoComTexto   motivo que abre o campo perguntaMotivo
+                        Com ele, cada pergunta fica numa tela, sem contador.
+                        Sem ele, o formulário é o de sempre: área, objetivo,
+                        aluno(a) e momento de interesse.
      ===================================================================== */
   function montarFormulario(box, op) {
     var A = op.sit.aula, T = op.sit.trilha;
@@ -132,17 +150,32 @@
     var PERGUNTA_MOMENTO_ALUNO = "Como aluno(a), o que você busca nesta aula?";
     var TX = op.textos || {};
     function tx(k, padrao) { return TX[k] != null ? TX[k] : padrao; }
+    var ULTIMA = op.perguntas ? 4 : 3;   /* número da última tela */
+    var PQ = op.perguntas || null;   /* perguntas próprias da página (null = formulário de sempre) */
+
+    var htmlAluno =
+      '<div class="grupo-op grupo-sn" role="radiogroup" aria-labelledby="q-aluno"><p class="pergunta" id="q-aluno">' + esc(T.perguntaAluno || "Você já é aluno(a) do Instituto Virtudes?") + '</p>' +
+        '<div class="sn">' + radios("ja_aluno", [{ valor: "sim", rotulo: "Sim" }, { valor: "nao", rotulo: "Não" }]) + '</div><p class="erro" id="erro-ja_aluno"></p></div>';
+    /* campo de texto que só abre com uma opção marcada */
+    function campoExtra(nome, pergunta) {
+      return '<div class="campo campo-extra" id="cx-' + nome + '" hidden><label for="f-' + nome + '">' + esc(pergunta) + '</label><input id="f-' + nome + '" name="' + nome + '" type="text" autocomplete="off" autocapitalize="sentences" maxlength="' + (nome === "motivo_texto" ? 200 : 120) + '" aria-describedby="erro-' + nome + '"><p class="erro" id="erro-' + nome + '"></p></div>';
+    }
+    var htmlArea = '<div class="grupo-op" role="radiogroup" aria-labelledby="q-area">' + (PQ ? "" : '<p class="pergunta" id="q-area">Qual é sua principal área de atuação?</p>') + radios("area", PQ ? PQ.area : CFG.opcoes.area) + '<p class="erro" id="erro-area"></p>' + (PQ ? campoExtra("profissao", PQ.perguntaProfissao) : "") + '</div>';
+    var htmlObjetivo = PQ
+      ? '<div class="grupo-op" role="group" aria-labelledby="q-mot" aria-describedby="dica-mot">' + caixas("motivos", PQ.motivos) + '<p class="erro" id="erro-motivos"></p>' + campoExtra("motivo_texto", PQ.perguntaMotivo) + '</div>'
+      : '<div class="grupo-op" role="radiogroup" aria-labelledby="q-obj"><p class="pergunta" id="q-obj">Qual é seu principal objetivo ao participar?</p>' + radios("objetivo", CFG.opcoes.objetivo) + '<p class="erro" id="erro-objetivo"></p></div>';
+    var htmlMomento = '<div class="grupo-op" role="radiogroup" aria-labelledby="q-mom"><p class="pergunta" id="q-mom">' + PERGUNTA_MOMENTO + '</p><div id="ops-momento" data-tipo="geral">' + radios("momento", CFG.opcoes.momento) + '</div><p class="erro" id="erro-momento"></p></div>';
 
     box.classList.add("iv-form");
     box.innerHTML =
       (problemas.length ? '<div class="aviso-config" role="alert"><strong>Prévia: esta página ainda não recebe inscrições.</strong><ul>' + problemas.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>" : "") +
       '<form id="form-aula" novalidate>' +
-        '<p class="progresso" id="progresso" aria-live="polite">Etapa 1 de 3</p>' +
-        '<div class="barra-prog" aria-hidden="true"><i id="barra-prog"></i></div>' +
+        (PQ ? "" : '<p class="progresso" id="progresso" aria-live="polite">Etapa 1 de 3</p>' +
+        '<div class="barra-prog" aria-hidden="true"><i id="barra-prog"></i></div>') +
 
         '<fieldset class="etapa" data-etapa="1">' +
           '<legend><span class="et-tit">' + esc(tx("titulo1", "Vamos começar sua inscrição")) + '</span></legend>' +
-          '<p class="et-txt">' + esc(tx("texto1", "São três etapas curtas. Ao concluir, você seguirá para o grupo da aula.")) + '</p>' +
+          (tx("texto1", null) === "" ? "" : '<p class="et-txt">' + esc(tx("texto1", "São três etapas curtas. Ao concluir, você seguirá para o grupo da aula.")) + '</p>') +
           '<div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" maxlength="120" required aria-describedby="erro-nome"><p class="erro" id="erro-nome"></p></div>' +
           '<div class="campo"><label for="f-tel">WhatsApp com DDD</label><input id="f-tel" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="25" required aria-describedby="dica-tel erro-tel"><p class="dica" id="dica-tel">Fora do Brasil? Comece com + e o código do país.</p><p class="erro" id="erro-tel"></p></div>' +
           '<div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="160" required aria-describedby="erro-email"><p class="erro" id="erro-email"></p></div>' +
@@ -151,19 +184,25 @@
           '<div class="acoes-form"><button type="button" class="btn" data-avancar>Continuar</button></div>' +
         '</fieldset>' +
 
+        /* perguntas próprias da página: uma pergunta por tela */
+        (PQ ?
+        '<fieldset class="etapa" data-etapa="2" hidden>' +
+          '<legend><span class="et-tit" id="q-area">Qual é sua principal área de atuação?</span></legend>' +
+          htmlArea + '<div class="acoes-form"><button type="button" class="btn-sec" data-voltar>Voltar</button><button type="button" class="btn" data-avancar>Continuar</button></div></fieldset>' +
+        '<fieldset class="etapa" data-etapa="3" hidden>' +
+          '<legend><span class="et-tit" id="q-mot">' + esc(PQ.perguntaMotivos) + '</span></legend><p class="dica-multi" id="dica-mot">' + esc(PQ.dicaMotivos) + '</p>' +
+          htmlObjetivo + '<div class="acoes-form"><button type="button" class="btn-sec" data-voltar>Voltar</button><button type="button" class="btn" data-avancar>Continuar</button></div></fieldset>'
+        :
         '<fieldset class="etapa" data-etapa="2" hidden>' +
           '<legend><span class="et-tit">Conte um pouco sobre você</span></legend>' +
           '<p class="et-txt">Suas respostas nos ajudam a indicar conteúdos relevantes para o seu objetivo.</p>' +
-          '<div class="grupo-op" role="radiogroup" aria-labelledby="q-area"><p class="pergunta" id="q-area">Qual é sua principal área de atuação?</p>' + radios("area", CFG.opcoes.area) + '<p class="erro" id="erro-area"></p></div>' +
-          '<div class="grupo-op" role="radiogroup" aria-labelledby="q-obj"><p class="pergunta" id="q-obj">Qual é seu principal objetivo ao participar?</p>' + radios("objetivo", CFG.opcoes.objetivo) + '<p class="erro" id="erro-objetivo"></p></div>' +
-          '<div class="grupo-op grupo-sn" role="radiogroup" aria-labelledby="q-aluno"><p class="pergunta" id="q-aluno">' + esc(T.perguntaAluno || "Você já é aluno(a) do Instituto Virtudes?") + '</p>' +
-            '<div class="sn">' + radios("ja_aluno", [{ valor: "sim", rotulo: "Sim" }, { valor: "nao", rotulo: "Não" }]) + '</div><p class="erro" id="erro-ja_aluno"></p></div>' +
+          htmlArea + htmlObjetivo + htmlAluno +
           '<div class="acoes-form"><button type="button" class="btn-sec" data-voltar>Voltar</button><button type="button" class="btn" data-avancar>Continuar</button></div>' +
-        '</fieldset>' +
+        '</fieldset>') +
 
-        '<fieldset class="etapa" data-etapa="3" hidden>' +
+        '<fieldset class="etapa" data-etapa="' + ULTIMA + '" hidden>' +
           '<legend><span class="et-tit destaque-tit">Última pergunta para terminar sua inscrição</span></legend>' +
-          '<div class="grupo-op" role="radiogroup" aria-labelledby="q-mom"><p class="pergunta" id="q-mom">' + PERGUNTA_MOMENTO + '</p><div id="ops-momento" data-tipo="geral">' + radios("momento", CFG.opcoes.momento) + '</div><p class="erro" id="erro-momento"></p></div>' +
+          (PQ ? htmlAluno : htmlMomento) +
           '<label class="consent"><input type="checkbox" name="aceite_ofertas" id="f-ofertas"><span>Quero receber também convites para próximas aulas gratuitas e formações do Instituto Virtudes. (Opcional)</span></label>' +
           '<p class="uso-dados">Usaremos seus dados para a sua inscrição e para os avisos desta aula, conforme a <a href="' + esc(privacidade) + '" target="_blank" rel="noopener">Política de Privacidade</a>.</p>' +
           '<p class="antes-btn">' + esc(tx("antesBotao", "Ao clicar no botão abaixo, você será redirecionado para o grupo onde enviaremos o link do Zoom no dia da aula" + (bonus ? ", o link da gravação depois da aula e os materiais bônus em PDF" : " e o link da gravação depois da aula") + ".")) + '</p>' +
@@ -178,6 +217,12 @@
         '<p><a class="btn" id="link-grupo" href="#"' + (novaAba ? ' target="_blank" rel="noopener"' : "") + '>' + esc(tx("botaoGrupo", "Abrir grupo da aula")) + '</a></p></div>';
 
     var form = $("#form-aula", box);
+    if (PQ) {   /* cada campo de texto abre logo abaixo da opção que o pede */
+      [["area", PQ.areaComProfissao, "profissao"], ["motivos", PQ.motivoComTexto, "motivo_texto"]].forEach(function (x) {
+        var o = form.querySelector('[name="' + x[0] + '"][value="' + x[1] + '"]').closest(".opcao");
+        o.parentNode.insertBefore($("#cx-" + x[2], form), o.nextSibling);
+      });
+    }
     var etapaAtual = 1, comecou = false;
     var RASCUNHO = "aula_rascunho_" + A.id;   /* mesmo rascunho em todas as páginas da aula */
     var IDEM = "aula_idem_" + A.id;           /* mesma chave anti-duplicidade em todas as páginas */
@@ -194,8 +239,22 @@
       var el = form.querySelector('[name="' + nome + '"]:checked') || form.querySelector('[name="' + nome + '"]:not([type=radio])');
       return el ? (el.type === "checkbox" ? el.checked : el.value) : "";
     }
+    /* só nas páginas com perguntas próprias (PQ) */
+    function motivos() { return $$('[name="motivos"]:checked', form).map(function (i) { return i.value; }); }
+    function pedeProfissao() { return !!PQ && valor("area") === PQ.areaComProfissao; }
+    function pedeMotivo() { return !!PQ && motivos().indexOf(PQ.motivoComTexto) !== -1; }
+    function atualizarExtras() {
+      if (!PQ) return;
+      [["profissao", pedeProfissao()], ["motivo_texto", pedeMotivo()]].forEach(function (x) {
+        var campo = $("#f-" + x[0], form);
+        $("#cx-" + x[0], form).hidden = !x[1];
+        campo.required = x[1];
+        if (!x[1]) { campo.value = ""; erro(x[0], ""); }   /* desmarcou: nada fica para trás */
+      });
+    }
     /* quem já é aluno(a) vê outras opções na última pergunta */
     function desenharMomento() {
+      if (PQ) return;
       var aluno = valor("ja_aluno") === "sim" && CFG.opcoes.momentoAluno && CFG.opcoes.momentoAluno.length;
       var caixa = $("#ops-momento", form), tipo = aluno ? "aluno" : "geral";
       if (!caixa || caixa.getAttribute("data-tipo") === tipo) return;
@@ -215,6 +274,21 @@
         if (!telefoneValido(valor("whatsapp"))) falha("tel", "Informe um WhatsApp válido, com DDD.", $("#f-tel")); else erro("tel", "");
         if (!emailValido(valor("email"))) falha("email", "Informe um e-mail válido. Ele é obrigatório.", $("#f-email")); else erro("email", "");
         $("#f-tel").setAttribute("aria-invalid", document.getElementById("erro-tel").textContent ? "true" : "false");
+      }
+      if (PQ && etapa > 1) {
+        if (etapa === 2) {
+          if (!valor("area")) falha("area", "Escolha uma opção.", form.querySelector('[name="area"]')); else erro("area", "");
+          if (pedeProfissao() && !/[A-Za-zÀ-ÿ]{2}/.test(valor("profissao"))) falha("profissao", "Escreva sua profissão ou área de atuação.", $("#f-profissao")); else erro("profissao", "");
+        }
+        if (etapa === 3) {
+          if (!motivos().length) falha("motivos", "Escolha pelo menos uma opção.", form.querySelector('[name="motivos"]')); else erro("motivos", "");
+          if (pedeMotivo() && !/[A-Za-zÀ-ÿ]{2}/.test(valor("motivo_texto"))) falha("motivo_texto", "Escreva o seu motivo.", $("#f-motivo_texto")); else erro("motivo_texto", "");
+        }
+        if (etapa === 4) {
+          if (!valor("ja_aluno")) falha("ja_aluno", "Escolha Sim ou Não.", form.querySelector('[name="ja_aluno"]')); else erro("ja_aluno", "");
+        }
+        if (primeiro) primeiro.focus();
+        return ok;
       }
       if (etapa === 2) {
         if (!valor("area")) falha("area", "Escolha uma opção.", form.querySelector('[name="area"]')); else erro("area", "");
@@ -236,8 +310,10 @@
       etapaAtual = n;
       if (n === 3) desenharMomento();
       $$(".etapa", form).forEach(function (f) { f.hidden = Number(f.getAttribute("data-etapa")) !== n; });
-      $("#progresso", box).textContent = "Etapa " + n + " de 3";
-      $("#barra-prog", box).style.width = (n / 3 * 100) + "%";
+      if (!PQ) {
+        $("#progresso", box).textContent = "Etapa " + n + " de 3";
+        $("#barra-prog", box).style.width = (n / 3 * 100) + "%";
+      }
       var tit = $('.etapa[data-etapa="' + n + '"] .et-tit', form);
       rolar();
       if (tit) { tit.setAttribute("tabindex", "-1"); setTimeout(function () { try { tit.focus({ preventScroll: true }); } catch (x) {} }, 300); }
@@ -249,6 +325,7 @@
     function guardar() {
       var d = { etapa: etapaAtual };
       ["nome", "whatsapp", "email", "area", "objetivo", "ja_aluno", "momento", "aceite_ofertas"].forEach(function (k) { d[k] = valor(k); });
+      if (PQ) { d.profissao = valor("profissao"); d.motivo_texto = valor("motivo_texto"); d.motivos = motivos(); }
       try { sessionStorage.setItem(RASCUNHO, JSON.stringify(d)); } catch (e) {}
     }
     function restaurar() {
@@ -262,6 +339,12 @@
         if (!d[k]) return;
         var r = form.querySelector('[name="' + k + '"][value="' + d[k] + '"]'); if (r) r.checked = true;
       });
+      if (PQ) {
+        (d.motivos || []).forEach(function (v) { var m = form.querySelector('[name="motivos"][value="' + v + '"]'); if (m) m.checked = true; });
+        if (d.profissao && pedeProfissao()) $("#f-profissao").value = d.profissao;
+        if (d.motivo_texto && pedeMotivo()) $("#f-motivo_texto").value = d.motivo_texto;
+        atualizarExtras();
+      }
       if (d.aceite_ofertas) $("#f-ofertas").checked = true;
     }
     restaurar();
@@ -274,6 +357,8 @@
     form.addEventListener("change", function (e) {
       if (e.target && e.target.type === "radio") erro(e.target.name, "");  /* escolheu: some o aviso */
       if (e.target && e.target.name === "ja_aluno") desenharMomento();
+      if (e.target && (e.target.name === "area" || e.target.name === "motivos")) atualizarExtras();
+      if (e.target && e.target.name === "motivos" && motivos().length) erro("motivos", "");
       guardar();
     });
     form.addEventListener("focusin", marcarInicio);
@@ -281,7 +366,7 @@
     $$("[data-avancar]", form).forEach(function (b) { b.addEventListener("click", function () { if (validar(etapaAtual)) mostrar(etapaAtual + 1); }); });
     $$("[data-voltar]", form).forEach(function (b) { b.addEventListener("click", function () { mostrar(etapaAtual - 1); }); });
     form.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && e.target.tagName === "INPUT" && etapaAtual < 3) { e.preventDefault(); if (validar(etapaAtual)) mostrar(etapaAtual + 1); }
+      if (e.key === "Enter" && e.target.tagName === "INPUT" && etapaAtual < ULTIMA) { e.preventDefault(); if (validar(etapaAtual)) mostrar(etapaAtual + 1); }
     });
 
     function mostrarSucesso(link) {
@@ -307,7 +392,8 @@
       if (enviando) return;
       if (!validar(1)) { mostrar(1); return; }
       if (!validar(2)) { mostrar(2); return; }
-      if (!validar(3)) return;
+      if (!validar(3)) { if (ULTIMA > 3) mostrar(3); return; }
+      if (ULTIMA > 3 && !validar(4)) return;
       var errEnvio = $("#erro-envio", box); errEnvio.textContent = "";
       if (valor("site")) return; /* robô */
       if (!podeEnviar) { errEnvio.textContent = "As inscrições desta página ainda não estão abertas. Tente novamente mais tarde."; return; }
@@ -330,6 +416,15 @@
         referencia_origem: origem.referencia_origem || document.referrer || null,
         chave_idempotencia: chaveIdempotencia()
       };
+      /* perguntas próprias da página: sem objetivo único e sem momento de interesse
+         (não vão vazios nem com valor inventado: simplesmente não vão) */
+      if (PQ) {
+        delete corpo.objetivo; delete corpo.momento_interesse;
+        corpo.formato = PQ.formato;
+        corpo.motivos_interesse = motivos();
+        corpo.motivo_informado = pedeMotivo() ? valor("motivo_texto").trim().replace(/\s+/g, " ") : null;
+        corpo.profissao_informada = pedeProfissao() ? valor("profissao").trim().replace(/\s+/g, " ") : null;
+      }
       UTMS.concat(IDS).forEach(function (p) { corpo[p] = origem[p] || null; });
       /* convite da aula gravada: as UTMs dizem de qual página veio a inscrição */
       if (op.utmFixas) {
@@ -378,8 +473,9 @@
           if (novaAba) { if (janela && !janela.closed) { try { janela.location.href = link; } catch (x) {} } }
           else if (!soBotoes) setTimeout(function () { window.location.href = link; }, 350);
           /* a página recebe só o mínimo para medir: o número da inscrição salva
-             e a área que o servidor validou e gravou (nenhum dado pessoal) */
-          if (op.aoConcluir) op.aoConcluir({ inscricao_id: res.d.inscricao_id || "", trilha: op.sit.chave, aula_id: A.id, area_atuacao: corpo.area_atuacao });
+             e as respostas que o servidor validou e gravou (nenhum dado pessoal,
+             nem os textos livres) */
+          if (op.aoConcluir) op.aoConcluir({ inscricao_id: res.d.inscricao_id || "", trilha: op.sit.chave, aula_id: A.id, area_atuacao: corpo.area_atuacao, motivos_interesse: corpo.motivos_interesse || [] });
         })
         .catch(function () {
           if (janela) { try { janela.close(); } catch (x) {} }
