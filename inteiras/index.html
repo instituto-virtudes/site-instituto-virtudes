@@ -198,7 +198,7 @@ header.hero-nav{position:sticky;top:0;z-index:50;background:rgba(11,9,24,.82);ba
 @media(max-width:820px){.auth{grid-template-columns:1fr}}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .photos.single{grid-template-columns:1fr}
-.photos.single .photo{aspect-ratio:16/9}
+.photos.single .photo{aspect-ratio:auto}.photos.single .photo img{height:auto;object-fit:contain}
 .photo{aspect-ratio:4/3;border-radius:14px;background:#efeafc;border:1px dashed #cabce8;display:flex;align-items:center;justify-content:center;
   color:#8A82A8;font-size:12px;text-align:center;padding:10px;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -726,7 +726,7 @@ const CONFIG = {
     {id:"4P1zhVAH7Z4"}
   ],
   // Fotos institucionais (cole URLs; vazio mantém placeholder)
-  photos: ["../img/inteiras/edu-senado.jpg"]
+  photos: ["../img/eduardo-casarotto-senado.webp"]
 };
 
 /* ---- aplicação da config (não precisa editar abaixo) ---- */

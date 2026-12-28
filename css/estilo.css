@@ -678,3 +678,12 @@ body:not(.home) main > section:first-child:not(.sem-faixa) .lead{max-width:780px
 
 /* em telas estreitas de computador, o submenu de Livros abre para a esquerda e não passa da borda */
 @media (min-width:1061px) and (max-width:1120px){.menu{gap:9px}.menu > li > a,.menu-sub-btn{font-size:13px;gap:4px}.menu > li:nth-last-child(5) .submenu,.menu > li:nth-last-child(6) .submenu{left:auto;right:-22px}}
+
+/* quem escreveu / quem conduz: imagem do Senado sempre inteira, ao lado do texto */
+.autor-lado{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:center;margin:0 0 28px}
+.autor-lado figure{margin:0;max-width:none}
+.autor-lado figure img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0}
+.autor-lado h2{margin-top:0}
+.autor-lado p:last-child{margin-bottom:0}
+.autor-texto{max-width:800px}
+@media (max-width:860px){.autor-lado{grid-template-columns:minmax(0,1fr);gap:24px}}
