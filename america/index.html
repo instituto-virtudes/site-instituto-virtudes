@@ -78,12 +78,18 @@
 /* 3. infância: faixa de cinema */
 .am-abre{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:end;margin-bottom:52px!important}
 .am-abre h2,.am .am-abre > p{margin:0}
+.am-sinais .am-abre{grid-template-columns:repeat(2,minmax(0,1fr))}
+.am .am-filme{padding:clamp(60px,6vw,92px) 0 clamp(60px,6vw,88px)}
+.am-filme .am-abre{display:block;margin-bottom:44px!important}
+.am .am-filme .am-abre h2{max-width:none;margin:0 0 16px}
+.am .am-filme .am-abre > p{max-width:none;font-size:clamp(18px,1.5vw,21px)}
+.am .am-filme .am-fecho{max-width:none;margin:0;padding-top:34px;border-top:1px solid var(--linha);font-family:var(--serif);font-size:clamp(23px,2.15vw,31px);line-height:1.36;text-wrap:balance}
 .am-cinema{position:relative;background:var(--noite)}
 .am-cinema img{width:100%;height:auto;aspect-ratio:2/1;max-height:88vh;object-fit:cover;object-position:50% 58%}
-.am-passos{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:c}
+.am-passos{list-style:none;margin:0 0 44px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:c}
 .am-passos li{counter-increment:c;margin:0;padding:44px 34px 0 0}
 .am-passos li + li{padding-left:34px;border-left:1px solid var(--linha)}
-.am-passos b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(25px,2.3vw,32px);line-height:1.12;margin:0 0 12px}
+.am-passos b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2vw,29px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
 .am-passos span{font-size:16.5px;line-height:1.6}
 .am .am-filme .wrap > p.am-grande{color:var(--ouro-esc);font-style:italic;margin-top:34px!important}
 /* 4. a revelação */
@@ -122,6 +128,12 @@
 .am-rastros > div:last-child{border-bottom:0}
 .am-rastros h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.1vw,30px);line-height:1.15;margin:0;text-wrap:balance}
 .am .am-oliva .am-rastros p{font-size:18px;line-height:1.65;margin:0;color:var(--tinta);max-width:60ch}
+.am .am-pedir{display:inline-block;margin:14px 0 0;font-size:17px;padding:16px 30px}
+#duvidas .am-pedir{grid-column:2;justify-self:start;margin-top:36px}
+.am-corrida .am-pedir{margin-left:52%}.am-sinais .am-pedir{margin-top:44px}
+.am .am-topo h1{font-size:clamp(35px,4.3vw,62px);margin-bottom:32px}
+.am #autor{background:var(--escuro)}
+.am #autor h2,.am #autor .am-col p{color:var(--marfim)}.am #autor .am-col a{color:var(--ouro);border-bottom-color:var(--ouro)}
 /* 7. a corrida */
 .am-corrida{min-height:min(860px,96vh);display:flex;align-items:center;overflow:hidden}
 .am-corrida > .wrap{width:100%}
@@ -168,7 +180,7 @@
 .am-leitor::after{content:"";position:absolute;left:50%;bottom:19px;width:46px;height:4px;margin-left:-23px;border-radius:3px;background:#5F625A}
 .am .am-compra .rot{font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ouro);margin:0 0 8px}
 .am .am-compra .valor{font-family:var(--serif);font-size:60px;font-weight:500;line-height:1;margin:0 0 14px;color:#fff;font-variant-numeric:lining-nums}
-.am .am-compra .obs{font-size:15.5px;line-height:1.55;color:#DED6BD;margin:0 auto 22px;max-width:36ch}
+.am .am-compra .obs{font-size:15.5px;line-height:1.55;color:#DED6BD;margin:0 auto 22px;max-width:36ch;text-wrap:balance}
 .am-compra .btn{display:block;margin:0;width:100%;text-align:center;font-size:17px;padding:17px 20px}
 .am-envio{display:flex;align-items:center;gap:14px;margin:22px 0 0;background:#FFF3D3;border:2px solid #C9962E;border-radius:4px;padding:14px 18px;text-align:left}
 .am-envio .ic{flex:0 0 auto;font-size:26px;line-height:1}
@@ -210,10 +222,13 @@
   .am-lateral img{object-position:42% center}.am-imersa img{object-position:26% center}
   .am-imersa::after{display:none}
   .am-historia h2,.am-historia p,.am-corrida h2,.am-corrida .wrap > p{max-width:none!important;margin-left:0}
+  .am .am-pedir{display:block;margin-left:0;text-align:center}
   .am-abre{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:34px!important}
   .am-cinema img{aspect-ratio:7/5;object-position:58% center}
   .am-passos,.am-tres-est,.am-num,.am-partes,.am-opcoes,.am-indice-cab,.am-autor{grid-template-columns:minmax(0,1fr)}
+  .am-sinais .am-abre{grid-template-columns:minmax(0,1fr)}
   .am-passos{margin-bottom:34px}
+  .am-passos li:last-child{border-bottom:0!important}
   .am-passos li,.am-passos li + li{padding:26px 0;border-left:0;border-bottom:1px solid var(--linha)}
   /* rede inteira, com o nome grande logo abaixo */
   .am-rede{margin:18px 0 26px}
@@ -374,21 +389,9 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
     <div>
       <p class="kicker">Deus Abençoe a América · Pré-lançamento</p>
       <h1>O impacto do <em>americanismo estrutural</em> na escola, no trabalho, na família, no cinema, na política e no cérebro humano</h1>
-      <p class="am-lead">O mundo já aprendeu a enxergar o <strong>racismo estrutural</strong> e o <strong>patriarcado</strong>. Falta enxergar a força que está nas <em>escolas</em>, no <em>trabalho</em>, nos <em>filmes</em>, nas <em>séries</em>, na <em>política</em> e até nos seus <em>objetivos de vida</em>. Este é o <strong>primeiro livro</strong> a mostrar como ela se formou, como se espalhou pelo mundo e como age dentro do cérebro humano.</p>
-      <div class="am-acoes"><a class="btn" href="#comprar">Pedir livro agora</a><a class="link-seta" href="#historia">Saber mais sobre o livro</a></div>
-      <p class="am-preco"><strong>Envio do livro físico em 6 de janeiro de 2027.</strong></p>
+      <div class="am-acoes"><a class="btn" href="#comprar">Realizar pedido</a></div>
     </div>
     <figure class="am-livro"><img src="../img/livros/deus-abencoe-a-america.webp" alt="Livro Deus Abençoe a América, de Eduardo Casarotto, com a Estátua da Liberdade no meio de um labirinto na capa." width="640" height="1115"></figure>
-  </div>
-</section>
-
-<section class="am-escuro am-historia" id="historia">
-  <figure class="am-lateral"><img src="../img/america/02-poder-da-publicidade.webp" alt="Pessoas de costas, à noite, olham para grandes painéis de publicidade de moda, relógio e perfume." width="1672" height="941" loading="lazy" decoding="async"></figure>
-  <div class="wrap">
-    <h2>O que é o <em>americanismo estrutural</em></h2>
-    <p class="am-grande">É um padrão cultural que se desenvolveu nos Estados Unidos e foi exportado para o mundo inteiro.</p>
-    <p>Ele define o que é sucesso, o que é ser campeão, qual é a casa certa, o carro certo e a vida que vale a pena. Chegou aos outros países pelo cinema, pela publicidade, pela música, pelas escolas de negócios e pelas redes sociais. Não se impõe pela força, e sim pelo desejo.</p>
-    <p>Por isso, uma criança no interior do Paraná, outra no Congo e outra na China crescem com sonhos tão parecidos.</p>
   </div>
 </section>
 
@@ -404,65 +407,17 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <li><b>Os Estados Unidos o salvam.</b><span>O cientista, o piloto, o presidente, o herói com a bandeira no peito.</span></li>
       <li><b>Os outros países assistem.</b><span>Aparecem como cenário, ou como quem precisa ser salvo.</span></li>
     </ol>
-    <p>Essa história é contada há décadas, para crianças de todos os países. A repetição ensina o cérebro, e um modelo que é de um país passa a parecer o modelo natural do mundo.</p>
+    <p class="am-fecho">Essa história é contada há décadas, para crianças de todos os países. A repetição ensina o cérebro, e um modelo que é de um país passa a parecer o modelo natural do mundo.</p>
   </div>
-</section>
-
-<section class="am-escuro am-revela" id="nome">
-  <div class="wrap">
-    <p>Cinema, escola, trabalho, consumo e política fazem parte da mesma estrutura:</p>
-    <div class="am-rede">
-      <figure class=""><img src="../img/america/04-rede-invisivel.webp" alt="Diagrama de círculos ligados por linhas: Estátua da Liberdade, livros, cinema, telas, governo, vitrine, compras, multidão, casa de subúrbio e uma pessoa que pensa." width="1672" height="941" loading="lazy" decoding="async"></figure>
-      <h2 class="am-nome">o americanismo estrutural.</h2>
-    </div>
-    <div class="am-tres-est">
-      <div><h3>Racismo estrutural</h3><p>Cria hierarquias entre as pessoas a partir da raça.</p></div>
-      <div><h3>Patriarcado</h3><p>Cria hierarquias entre as pessoas a partir do gênero.</p></div>
-      <div><h3>Americanismo estrutural</h3><p>Cria hierarquias a partir da comparação: quem tem mais, quem vence, quem é mais importante.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="am-papel am-arquivo" id="primeiro">
-  <div class="wrap">
-    <figure class=""><img src="../img/america/05-arquivo-intelectual.webp" alt="Mesa de estudo com livros antigos, caderno aberto, lupa e fotografias em preto e branco. Imagem conceitual." width="1672" height="941" loading="lazy" decoding="async"></figure>
-    <div class="am-col">
-    <h2>Grandes pensadores chegaram perto.</h2>
-    <p>Gramsci viu que o americanismo era um sistema. Said mostrou como uma cultura domina a outra pelo discurso. Schiller percebeu que o mundo estava sendo levado a desejar o modo de vida americano. Bourdieu viu o mundo inteiro pensar com as ideias de um país só.</p>
-    <p>Cada um enxergou uma parte, e todos olharam de fora.</p>
-    <p class="am-grande">Deus Abençoe a América é a primeira obra que junta as partes, dá um nome a essa estrutura e mostra o que ela faz dentro do cérebro humano.</p>
-    </div>
-  </div>
-</section>
-
-<section class="am-oliva" id="revela" aria-label="Os Estados Unidos e o americanismo estrutural">
-  <div class="wrap">
-    <div class="am-num">
-      <div><strong>4,2%</strong><p>da população do mundo vive nos Estados Unidos.</p></div>
-      <div><strong>20%</strong><p>dos presos do mundo, aproximadamente, estão lá.</p></div>
-      <div><strong>Nº 1</strong><p>em assassinos em série: o país concentra a maior parte dos casos conhecidos no planeta.</p></div>
-    </div>
-    <p class="am-grande">Os Estados Unidos são o maior exportador desse modelo. E também sofrem com ele.</p>
-    <p>O livro relaciona esses números a uma cultura que cobra a vitória o tempo todo e não ensina a lidar com a derrota.</p>
-  </div>
-  <figure class="am-triptico"><img src="../img/america/06-rastros-no-cotidiano.webp" alt="Três cenas: uma sala de cinema, um homem que olha o celular e uma família à mesa." width="1672" height="941" loading="lazy" decoding="async"></figure>
-  <div class="am-papel am-exemplos"><div class="wrap">
-    <h2>Criticar o americanismo não é defender outro país</h2>
-    <div class="am-rastros">
-      <div><h3>O livro defende a Rússia, a China, o Irã ou o Iraque?</h3><p>Não. Esses países também são influenciados pelo americanismo estrutural, como todos os outros. E quem se opõe aos Estados Unidos muitas vezes repete a mesma lógica: a de ser o mais forte e o mais importante. Nenhum deles aparece no livro como modelo a seguir.</p></div>
-      <div><h3>É um livro contra os americanos?</h3><p>Não. O livro analisa o americanismo, e não o americano. Dizer que todo americano concorda com ele é como dizer que todo brasileiro é corrupto. Há capítulos sobre os americanos que não concordam com essa cultura.</p></div>
-      <div><h3>Os Estados Unidos inventaram isso?</h3><p>Não. A comparação e a disputa por posição existem na Europa, no Japão, na Coreia, na China e no Brasil. O que aconteceu é que os Estados Unidos prosperaram nesse modelo como nenhum outro país, e viraram o seu maior exportador.</p></div>
-      <div><h3>E o Brasil?</h3><p>É um dos países mais influenciados. A busca por poder e status, o carro como prova de sucesso e o orgulho de trabalhar até a exaustão também fazem parte da nossa vida.</p></div>
-    </div>
-  </div></div>
 </section>
 
 <section class="am-escuro am-corrida" id="voce">
   <figure class="am-imersa"><img src="../img/america/07-corrida-invisivel.webp" alt="Um homem parado, de costas, no meio de uma multidão que passa apressada por uma avenida." width="1672" height="941" loading="lazy" decoding="async"></figure>
   <div class="wrap">
-    <h2>O mundo todo é influenciado por ele</h2>
+    <h2>O mundo todo é influenciado pelo americanismo estrutural</h2>
     <p>Nos sonhos, nos objetivos, no trabalho, no consumo, na forma de educar os filhos e na maneira de medir o próprio valor.</p>
     <p>Isso vale para quem admira os Estados Unidos e vale para quem os critica.</p>
+    <a class="btn am-pedir" href="#comprar">Realizar pedido</a>
   </div>
 </section>
 
@@ -478,62 +433,7 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
       <li><strong>2021</strong><b>Estados Unidos<br>A Grande Renúncia</b><span>São mais de 47 milhões de pedidos de demissão em um ano, um recorde até então.</span></li>
       <li><strong>2025</strong><b>Estados Unidos<br>No Kings, "sem reis"</b><span>Milhões de americanos vão às ruas, em mais de 2 mil cidades, para dizer que o país não tem rei e que nenhum presidente está acima da lei.</span></li>
     </ol>
-  </div>
-</section>
-
-<section class="am-luz" id="saida">
-  <div class="wrap">
-    <div class="am-col">
-    <h2>O que o livro propõe</h2>
-    <p>Entender como essa estrutura se formou, como se espalhou e como ela age no cérebro. O assunto é cultura, história e neurociência, e não partido.</p>
-    <p>A última parte trata dos caminhos de transformação e traz doze exercícios de neuroplasticidade para desenvolver virtudes como a humildade, a paciência e o amor ao próximo.</p>
-    </div>
-    <figure class=""><img src="../img/america/08-luz-e-reflexao.webp" alt="Um homem lê um livro, com calma, na poltrona ao lado da janela." width="1672" height="941" loading="lazy" decoding="async"></figure>
-  </div>
-</section>
-
-<section class="am-papel am-indice" id="partes">
-  <div class="wrap">
-    <div class="am-indice-cab">
-    <h2>O que você vai encontrar no livro</h2>
-    <div class="am-paginas"><img src="../img/america/pagina-151.webp" alt="Página do livro: capítulo A Tirania do Hustle." width="720" height="1081" loading="lazy" decoding="async"><img src="../img/america/pagina-135.webp" alt="Página do livro: capítulo Soft Power, sobre o super-herói americano." width="720" height="1081" loading="lazy" decoding="async"><img src="../img/america/pagina-27.webp" alt="Página do livro: capítulo O Americanismo Estrutural." width="720" height="1081" loading="lazy" decoding="async"></div>
-    </div>
-    <ol class="am-partes">
-      <li><b>O nome da estrutura</b><span>O que é o americanismo estrutural e como o orgulho, a necessidade de ter importância, move esse sistema no cérebro.</span></li>
-      <li><b>De onde ela veio</b><span>Dos colonos rejeitados na Europa à superpotência: como a dor de se sentir inferior virou obsessão por ser o número um.</span></li>
-      <li><b>O que ela ensina</b><span>Os valores, as crenças e os princípios que uma cultura inteira grava nas pessoas.</span></li>
-      <li><b>Como ela aparece no dia a dia</b><span>A família, o colégio, o baile de formatura, a reunião de ex-alunos, o subúrbio e o culto à guerra.</span></li>
-      <li><b>Como ela domina o mundo</b><span>Os super-heróis, a cultura de trabalhar sem parar, o Vale do Silício, as redes sociais, as prisões e Nova York.</span></li>
-      <li><b>Como sair dela</b><span>Os limites do coaching e da psicologia positiva, e os caminhos de transformação.</span></li>
-    </ol>
-    <p class="am-ficha">Mais de 320 páginas, com glossário e doze exercícios de neuroplasticidade. Linguagem para qualquer pessoa: você não precisa conhecer a Virtologia para ler.</p>
-  </div>
-</section>
-
-<section class="am-escuro am-oferta" id="comprar">
-  <div class="wrap">
-    <h2>Escolha a sua versão</h2>
-    <p>O digital chega no seu e-mail. O físico chega na sua casa.</p>
-    <div class="am-opcoes">
-      <div class="am-compra">
-        <div class="am-vitrine"><div class="am-leitor"><img src="../img/livros/deus-abencoe-a-america-capa.webp" alt="Capa do livro na tela de um leitor de e-books." width="640" height="960" loading="lazy" decoding="async"></div></div>
-        <p class="rot">Digital · ePub</p>
-        <p class="valor">R$ 69,90</p>
-        <p class="obs">ou 12x de R$ 7,19 no cartão. O arquivo ePub chega no seu e-mail logo após o pagamento (no boleto, em até 3 dias).</p>
-        <a class="btn" href="https://payfast.greenn.com.br/216383/offer/u26CAa" target="_blank" rel="noopener" data-checkout="america-epub" onclick="if(typeof fbq==='function')fbq('track','InitiateCheckout',{content_name:'Deus Abençoe a América - ePub',content_category:'livro',value:69.90,currency:'BRL'});if(typeof gtag==='function')gtag('event','begin_checkout',{item_name:'Deus Abençoe a América - ePub',value:69.90,currency:'BRL'});">Comprar a versão digital</a>
-      </div>
-      <div class="am-compra">
-        <div class="am-vitrine"><img class="am-fisico" src="../img/livros/deus-abencoe-a-america.webp" alt="Livro físico Deus Abençoe a América." width="640" height="1115" loading="lazy" decoding="async"></div>
-        <p class="rot">Livro físico</p>
-        <p class="valor">R$ 122,00</p>
-        <p class="obs">à vista, já com o frete de R$ 28,00, ou 12x de R$ 12,00 no cartão.</p>
-        <a class="btn" href="https://payfast.greenn.com.br/216381/offer/FVgyJG" target="_blank" rel="noopener" data-checkout="america-fisico" onclick="if(typeof fbq==='function')fbq('track','InitiateCheckout',{content_name:'Deus Abençoe a América - físico',content_category:'livro'});if(typeof gtag==='function')gtag('event','begin_checkout',{item_name:'Deus Abençoe a América - físico'});">Comprar o livro físico</a>
-        <div class="am-envio" role="note">
-          <span class="ic" aria-hidden="true">📦</span>
-          <p><strong>Envio no dia 6 de janeiro de 2027.</strong>O livro sai da editora nessa data para o endereço que você informar na compra.</p>
-        </div>
-      </div>
-    </div>
+    <a class="btn am-pedir" href="#comprar">Realizar pedido</a>
   </div>
 </section>
 
@@ -542,40 +442,103 @@ src="https://www.facebook.com/tr?id=386437925348155&ev=PageView&noscript=1"
     <div class="am-autor">
     <figure><img src="../img/eduardo-casarotto-senado.webp" alt="Eduardo Casarotto, autor e pesquisador, fala no Plenário do Senado Federal na Celebração pelo Dia Internacional dos Direitos Humanos, em transmissão da TV Senado." width="1600" height="902" loading="lazy"></figure>
     <div class="am-col">
-    <h2>Quem escreveu</h2>
-    <p>Eduardo Casarotto é pesquisador, escritor e professor, fundador do Instituto Virtudes e criador da <a href="../virtologia/">Virtologia</a> e da <a href="../sistemas/">Humanização 2.0</a>. Em mais de 25 anos de atuação, formou mais de 2.000 terapeutas e escreveu mais de 20 livros. Seu trabalho já foi apresentado no Plenário do Senado Federal.</p>
+    <h2>O autor</h2>
+    <p>Eduardo Casarotto é pesquisador, escritor e professor, fundador do Instituto Virtudes e criador da Virtologia e da Humanização 2.0. Em mais de 25 anos de atuação, formou mais de 2.000 terapeutas e escreveu mais de 20 livros. Seu trabalho já foi apresentado no Plenário do Senado Federal.</p>
     <p>Deus Abençoe a América faz parte da coleção Os Três Pensamentos para uma Nova Sociedade, com A Terceira Onda do Trabalho e Pedagogia da Inscrição. Você pode ler os três em qualquer ordem.</p>
     </div>
     </div>
   </div>
 </section>
 
-<section class="am-luz" id="duvidas">
+<section class="am-escuro am-oferta" id="comprar">
   <div class="wrap">
-    <h2>Antes de comprar</h2>
-
-    <details>
-      <summary>Quando o livro físico será enviado?</summary>
-      <p><strong>O envio do livro físico será feito no dia 6 de janeiro de 2027.</strong> Quem compra agora garante o exemplar, e o livro sai nessa data para o endereço informado na compra. A versão digital (ePub) não espera essa data: o arquivo chega no seu e-mail logo após o pagamento, e no boleto em até 3 dias.</p>
-    </details>
-
-    <details>
-      <summary>Preciso conhecer a Virtologia para ler?</summary>
-      <p>Não. O livro foi escrito para o público geral, e não para terapeutas. Os conceitos são explicados ao longo do texto, e o livro traz um glossário virtológico no fim.</p>
-    </details>
-
-    <details>
-      <summary>Preciso ler os outros livros da trilogia antes?</summary>
-      <p>Não. Os três livros podem ser lidos de forma independente. Se quiser seguir a ordem que o autor sugere, leia A Terceira Onda do Trabalho, depois Pedagogia da Inscrição e, por último, Deus Abençoe a América.</p>
-    </details>
+    <h2>Escolha a sua versão</h2>
+    <p>Mais de 320 páginas.</p>
+    <div class="am-opcoes">
+      <div class="am-compra">
+        <div class="am-vitrine"><div class="am-leitor"><img src="../img/livros/deus-abencoe-a-america-capa.webp" alt="Capa do livro na tela de um leitor de e-books." width="640" height="960" loading="lazy" decoding="async"></div></div>
+        <p class="rot">Digital · ePub</p>
+        <p class="valor">R$ 69,90</p>
+        <p class="obs">à vista ou 12x de R$ 7,19 no cartão. O arquivo chega no seu e-mail.</p>
+        <a class="btn" href="https://payfast.greenn.com.br/216383/offer/u26CAa" target="_blank" rel="noopener" data-checkout="america-epub" onclick="if(typeof fbq==='function')fbq('track','InitiateCheckout',{content_name:'Deus Abençoe a América - ePub',content_category:'livro',value:69.90,currency:'BRL'});if(typeof gtag==='function')gtag('event','begin_checkout',{item_name:'Deus Abençoe a América - ePub',value:69.90,currency:'BRL'});">Pedir a versão digital</a>
+      </div>
+      <div class="am-compra">
+        <div class="am-vitrine"><img class="am-fisico" src="../img/livros/deus-abencoe-a-america.webp" alt="Livro físico Deus Abençoe a América." width="640" height="1115" loading="lazy" decoding="async"></div>
+        <p class="rot">Livro físico</p>
+        <p class="valor">R$ 122,00</p>
+        <p class="obs">à vista ou 12x de R$ 12,00 no cartão, com frete incluso.</p>
+        <a class="btn" href="https://payfast.greenn.com.br/216381/offer/FVgyJG" target="_blank" rel="noopener" data-checkout="america-fisico" onclick="if(typeof fbq==='function')fbq('track','InitiateCheckout',{content_name:'Deus Abençoe a América - físico',content_category:'livro'});if(typeof gtag==='function')gtag('event','begin_checkout',{item_name:'Deus Abençoe a América - físico'});">Pedir o livro físico</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="am-escuro am-final">
+<section class="am-luz" id="duvidas">
   <div class="wrap">
-    <h2>Deus Abençoe a América</h2>
-    <p>Disponível em ePub e em livro físico.</p>
-    <a class="btn" href="#comprar">Pedir livro agora</a>
+    <h2>Perguntas e respostas</h2>
+
+    <details>
+      <summary>Tem garantia?</summary>
+      <p>Sim, de 7 dias depois do recebimento. Se você desistir da compra nesse prazo, devolvemos o seu dinheiro, e você não precisa explicar o motivo. O livro físico precisa voltar sem sinais de uso. Veja as <a href="../trocas/">regras de troca e devolução</a>.</p>
+    </details>
+
+    <details>
+      <summary>O frete já está no preço?</summary>
+      <p>Sim. O livro físico custa R$ 122,00 no total, com entrega em qualquer lugar do Brasil. Na tela de pagamento o frete aparece em uma linha separada, mas ele já faz parte desse valor.</p>
+    </details>
+
+    <details>
+      <summary>Quando eu recebo o livro?</summary>
+      <p><strong>O livro físico será enviado no dia 6 de janeiro de 2027</strong>, pelos Correios. Depois do envio, a entrega leva de 3 a 21 dias, conforme a sua região.</p>
+      <p>A versão digital chega no seu e-mail logo após o pagamento. No boleto, em até 3 dias.</p>
+    </details>
+
+    <details>
+      <summary>Quais são as formas de pagamento?</summary>
+      <p>Cartão de crédito em até 12 vezes, Pix, boleto e Google Pay. O pagamento é feito pela Greenn, e a venda é da Editora Virtudes.</p>
+    </details>
+
+    <details>
+      <summary>Quantas páginas tem o livro, e qual é o tamanho?</summary>
+      <p>O livro físico tem 324 páginas e mede 15,2 x 22,8 cm. O miolo é em preto e branco.</p>
+    </details>
+
+    <details>
+      <summary>Onde eu consigo ler a versão digital?</summary>
+      <p>No celular, no tablet, no computador e no Kindle. O arquivo é um ePub: o texto se ajusta à tela, e você escolhe o tamanho da letra.</p>
+      <p>No iPhone e no iPad, ele abre no aplicativo Livros. No Android e no computador, no Google Play Livros, que é gratuito. No Kindle, você envia o arquivo pela página Enviar para o Kindle, da Amazon.</p>
+    </details>
+
+    <details>
+      <summary>E se o livro chegar com defeito?</summary>
+      <p>Avise em até 24 horas pelo e-mail grupo@institutovirtudes.com.br ou pelo WhatsApp +55 64 99642-8026. Confirmado o defeito, nós trocamos o livro.</p>
+    </details>
+
+    <details>
+      <summary>Posso estudar o livro com inteligência artificial?</summary>
+      <p>Sim. O livro traz, nas primeiras páginas, um QR code para baixar o texto em um arquivo próprio para ferramentas como ChatGPT, Claude e Gemini.</p>
+    </details>
+
+    <details>
+      <summary>Preciso conhecer a Virtologia ou ler outro livro antes?</summary>
+      <p>Não. O livro foi escrito para o público geral e explica os conceitos ao longo do texto. Ele faz parte de uma trilogia, e os três livros podem ser lidos em qualquer ordem.</p>
+    </details>
+
+    <details>
+      <summary>O que é o americanismo estrutural?</summary>
+      <p>É um padrão cultural que se desenvolveu nos Estados Unidos e foi exportado para o mundo inteiro. Ele define o que é sucesso, o que é ser campeão e que vida vale a pena. Não se impõe pela força, e sim pelo desejo.</p>
+    </details>
+
+    <details>
+      <summary>O livro defende a Rússia, a China, o Irã ou o Iraque?</summary>
+      <p>Não. Esses países também são influenciados pelo americanismo estrutural, como todos os outros. E quem se opõe aos Estados Unidos muitas vezes repete a mesma lógica: a de ser o mais forte e o mais importante.</p>
+    </details>
+
+    <details>
+      <summary>É um livro contra os americanos?</summary>
+      <p>Não. O livro analisa o americanismo, e não o americano. Há capítulos sobre os americanos que não concordam com essa cultura.</p>
+    </details>
+    <a class="btn am-pedir" href="#comprar">Realizar pedido</a>
   </div>
 </section>
 
